@@ -1,0 +1,24 @@
+{
+  "name": "Mirrly TG Proxy",
+  "short_name": "Mirrly",
+  "description": "Нативный MTProto и SOCKS5 Прокси для Telegram на Rust для Android",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
