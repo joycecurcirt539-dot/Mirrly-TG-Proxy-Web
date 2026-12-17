@@ -379,16 +379,16 @@ export const STATIC_RELEASES = {
       {
         name: "Mirrly-Setup-win-x64.exe",
         note: "Установщик Windows 10/11 x64 с проверкой VC++ x64",
-        size: 163424768,
+        size: 163462144,
         url: "https://github.com/joycecurcirt539-dot/Mirrly/releases/download/v5.1.0/Mirrly-Setup-win-x64.exe",
-        sha256: "273BAD249885783C1414B8C3E096DBE6BB9D2EBA269CF1B40FA28856CBADA1AF"
+        sha256: "4F41DAA617F4BF7D5858BD8E999A8A4A8DF18FE64A5D42F3B1EE66E78BA40642"
       },
       {
         name: "Mirrly-Portable-win-x64.zip",
         note: "Портативная сборка (WinUI 3 + Mirrly.Native + adb + scrcpy 5.1)",
-        size: 229536597,
+        size: 229573305,
         url: "https://github.com/joycecurcirt539-dot/Mirrly/releases/download/v5.1.0/Mirrly-Portable-win-x64.zip",
-        sha256: "15AD7F16A1E002DB3AB20C362794A74FCB6D9996DB22745F7E8150A634DFFE7D"
+        sha256: "2CD5E2E9DF5ED70D8A9769E06A631637B4088829BD865DEF1B8EE720829AD2E1"
       }
     ]
   },

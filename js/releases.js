@@ -1,4 +1,4 @@
-import { OWNER, PROJECTS, STATIC_RELEASES } from "./catalog.js?v=20261217b";
+import { OWNER, PROJECTS, STATIC_RELEASES } from "./catalog.js?v=20261217c";
 
 const CACHE_PREFIX = "mirrly_rel_v2_";
 const CACHE_TTL_MS = 30 * 60 * 1000;
