@@ -1,216 +1,120 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MirrlyGram: клиент Telegram со встроенным прокси-ядром</title>
-  <meta name="description" content="MirrlyGram на базе Telegram v13.2.2 для Android: встроенное сетевое ядро mirrlyengine, локальная история изменений сообщений, офлайн-заметки и Яндекс Карты." />
-  <meta name="theme-color" content="#080B10" />
+  <title>MirrlyGram — MirrlyDev</title>
+  <meta name="description" content="MirrlyGram для Android: клиент Telegram v13.2.2 со встроенным ядром mirrlyengine, локальной историей правок, заметками и Яндекс Картами." />
+  <meta name="theme-color" content="#F5F7FB" />
   <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/mirrlygram.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="MirrlyGram: Android-клиент Telegram с прокси внутри" />
-  <meta property="og:description" content="База Telegram v13.2.2, встроенное ядро mirrlyengine через JNI, локальное хранилище правок и Яндекс Карты." />
+  <meta property="og:site_name" content="MirrlyDev" />
+  <meta property="og:title" content="MirrlyGram — MirrlyDev" />
+  <meta property="og:description" content="MirrlyGram для Android: клиент Telegram v13.2.2 со встроенным ядром mirrlyengine, локальной историей правок, заметками и Яндекс Картами." />
+  <meta property="og:url" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/mirrlygram.html" />
   <meta property="og:image" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/assets/media/mirrlygram/social.png" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/media/brand/mirrlydev.jpg" />
+  <link rel="manifest" href="../manifest.json" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="../css/tokens.css" />
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/project.css" />
-  <style>:focus-visible { outline: 2px solid #00AEEF; outline-offset: 3px; }</style>
+  <link rel="stylesheet" href="../css/app.css" />
+  <style>:focus-visible { outline: 2px solid #0EA5E9; outline-offset: 2px; }</style>
 </head>
-<body data-base=".." data-project="mirrlygram">
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand-link" href="../index.html">
-        <img class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="34" height="34" />
+<body data-base=".." data-initial-tab="mirrlygram" data-accent="mirrlygram">
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <button id="brandHomeBtn" type="button" class="brand-btn" aria-label="MirrlyDev главная">
+        <img id="brandMarkImg" class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="32" height="32" />
         <span>MirrlyDev</span>
-      </a>
-      <nav class="nav-links" aria-label="Навигация проекта">
-        <a class="nav-link" href="../index.html">Все проекты</a>
-        <a class="nav-link" href="#features">Возможности</a>
-        <a class="nav-link" href="#architecture">Архитектура</a>
-        <a class="nav-link" href="#downloads">Скачать</a>
-        <a class="nav-link" href="#verifier">SHA-256</a>
-      </nav>
-      <a class="btn nav-cta" href="https://github.com/joycecurcirt539-dot/MirrlyGram" target="_blank" rel="noopener">GitHub</a>
+      </button>
+
+      <div id="tabsScroll" class="tabs-scroll">
+        <div id="tabsTrack" class="tabs-track" role="tablist" aria-label="Вкладки проектов MirrlyDev"></div>
+      </div>
+
+      <div class="topbar-tools">
+        <button id="openVerifierModalBtn" type="button" class="tool-btn" aria-label="Проверить SHA-256 файла">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="tool-label">SHA-256</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="tool-btn tool-icon-btn" aria-label="Переключить тему"></button>
+        <a class="tool-btn" href="https://github.com/joycecurcirt539-dot" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="proj-hero">
-      <div class="wrap">
-        <nav class="breadcrumb" aria-label="Путь">
-          <a href="../index.html">MirrlyDev</a>
-          <span>/</span>
-          <span>MirrlyGram</span>
-        </nav>
-
-        <div class="proj-hero-grid">
-          <div>
-            <div class="proj-id"><img class="proj-logo" src="../assets/media/mirrlygram/logo.png" alt="MirrlyGram" width="64" height="64" /><h1 class="proj-title">MirrlyGram</h1></div><div class="proj-meta-row" style="margin-top: 12px;"><span>Android 6.0+, GPLv3</span><span>Последний релиз <span data-release-tag class="tabular">v13.2.2</span> от <span data-release-date class="tabular">2026-11-20</span></span></div>
-            <p class="proj-lead">
-              Открытый клиент Telegram со встроенным прокси-ядром mirrlyengine: подключается из коробки без отдельного прокси-приложения и сохраняет локальную историю правок.
-            </p>
-            <div class="proj-meta-row">
-              <span>База: <strong>Telegram v13.2.2</strong></span>
-              <span>Сборка: <strong>Java, C++, Rust JNI</strong></span>
-              <span>Карты: <strong>Yandex MapKit</strong></span>
-            </div>
-            <div class="proj-actions">
-              <a class="btn" data-download-primary href="https://github.com/joycecurcirt539-dot/MirrlyGram/releases/latest">Скачать v13.2.2</a>
-              <a id="releasePageLink" class="btn btn-surface" href="https://github.com/joycecurcirt539-dot/MirrlyGram/releases" target="_blank" rel="noopener">Релизы GitHub</a>
-            </div>
-          </div>
-
-          <div class="proj-social-frame" data-shutter>
-            <img src="../assets/media/mirrlygram/social.png" alt="Схема MirrlyGram и mirrlyengine" width="640" height="320" />
-          </div>
-        </div>
+  <main class="app-main">
+    <div class="wrap">
+      <div id="tabStage" class="tab-stage"></div>
+    </div>
+    <noscript>
+      <div class="wrap" style="padding-top: 24px;">
+        <p>Для интерактивного переключения вкладок включите JavaScript. Прямые ссылки на репозитории: <a href="https://github.com/joycecurcirt539-dot">github.com/joycecurcirt539-dot</a>.</p>
       </div>
-    </section>
-
-    <section id="features" class="band-light">
-      <div class="wrap spec-grid">
-        <div>
-          <h2 class="section-heading" data-reveal>Возможности</h2>
-          <ul class="feature-list">
-            <li class="feature-item" data-reveal data-delay="40">
-              <span class="feature-title">Встроенный прокси без второго приложения</span>
-              <span class="feature-desc">Нативная библиотека libmirrlyengine.so встроена прямо в клиент через JNI и стартует автоматически вместе с MirrlyGram.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="80">
-              <span class="feature-title">Локальная история редактирований и заметок</span>
-              <span class="feature-desc">Сохраняет предыдущие версии изменённых сообщений на устройстве и позволяет вести локальные заметки.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="120">
-              <span class="feature-title">Нативная интеграция Яндекс Карт</span>
-              <span class="feature-desc">Выбор и просмотр геопозиций работает через Yandex MapKit с детализацией адресов по России и СНГ.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="160">
-              <span class="feature-title">Единый интерфейс и локализация Telegram</span>
-              <span class="feature-desc">Нативные списки и шторки TMessagesProj с поддержкой динамических тем, русского, английского и персидского языков.</span>
-            </li>
-          </ul>
-        </div>
-
-        <aside id="architecture" class="spec-panel" data-reveal data-delay="100">
-          <h3 style="font-size: var(--step-lead); font-weight: 700;">Технические характеристики</h3>
-          <div class="table-wrap">
-            <table class="asset-table">
-              <tbody>
-                <tr><th>Кодовая база</th><td>Telegram Android v13.2.2 (TMessagesProj)</td></tr>
-                <tr><th>Нативный слой</th><td>MirrlyEngineController.java + libmirrlyengine.so (65 JNI)</td></tr>
-                <tr><th>Сетевые режимы</th><td>SOCKS5, MTProto FakeTLS, HTTP/2 Workers</td></tr>
-                <tr><th>Картография</th><td>Yandex MapKit Lite</td></tr>
-                <tr><th>Сборки APK</th><td>universal, arm64-v8a, armeabi-v7a</td></tr>
-                <tr><th>Лицензия</th><td>GPLv3</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="band-dark">
-      <div class="wrap">
-        <h2 class="section-heading" data-reveal>Как встроен движок</h2>
-        <div class="screens-grid">
-          <div class="screen-card" data-reveal data-delay="40">
-            <img src="../assets/media/mirrlygram/social.png" alt="MirrlyGram архитектура" width="640" height="320" loading="lazy" />
-            <span class="screen-caption">Встраивание libmirrlyengine.so через JNI без системного VPN</span>
-          </div>
-          <div class="screen-card" data-reveal data-delay="80">
-            <img src="../assets/media/engine/social.png" alt="mirrlyengine JNI" width="640" height="320" loading="lazy" />
-            <span class="screen-caption">Общее ядро mirrlyengine: SOCKS5, FakeTLS и AutoPilot</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="downloads" class="band-light">
-      <div class="wrap" style="display: grid; gap: 36px;">
-        <div>
-          <h2 class="section-heading" data-reveal>Файлы и контрольные суммы</h2>
-          <p class="section-lead" style="margin-top: 12px;" data-reveal data-delay="40">
-            Релизный ключ подписи и контрольные суммы SHA-256 для <span data-release-tag class="tabular">v13.2.2</span>.
-          </p>
-        </div>
-
-        <div class="table-wrap" data-reveal data-delay="80">
-          <table class="asset-table">
-            <thead>
-              <tr>
-                <th>Файл / архитектура</th>
-                <th>Размер</th>
-                <th>SHA-256</th>
-                <th>Загрузка</th>
-              </tr>
-            </thead>
-            <tbody id="releaseAssetsBody"></tbody>
-          </table>
-        </div>
-
-        <div id="verifier" class="verifier-box" data-ui data-reveal data-delay="120">
-          <h3 style="font-size: var(--step-lead); font-weight: 700;">Проверить APK MirrlyGram</h3>
-          <label class="dropzone" data-ui id="apkDropZone" for="apkFileInput">
-            <span class="dropzone-title">Выберите APK-файл с устройства или перетащите сюда</span>
-            <span class="dropzone-sub">Локальная проверка по Web Crypto SHA-256</span>
-            <input id="apkFileInput" type="file" class="sr-only" />
-          </label>
-          <div class="hash-check-row">
-            <input id="manualHashInput" class="hash-input" type="text" placeholder="Вставьте 64-символьный SHA-256 хеш вручную" aria-label="Вставить SHA-256" />
-            <button id="manualHashBtn" type="button" class="btn">Сверить</button>
-          </div>
-          <div id="verifierResult" class="verifier-result" data-ui hidden>
-            <div id="verifierFileMeta" style="font-weight: 600;"></div>
-            <code id="calculatedSha256" class="verifier-hash"></code>
-            <div id="statusVerdict" class="verdict-info"></div>
-          </div>
-          <p style="font-size: var(--step-small); color: var(--light-muted);">
-            Release Keystore SHA-256: <code style="word-break: break-all;">00:32:69:CB:70:12:DF:37:61:E7:D3:92:79:5C:C3:55:02:43:39:A4:B2:1B:3F:B5:75:A4:C9:2B:CC:DD:25:16</code>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="siblings-band">
-      <div class="wrap">
-        <h2 style="font-size: var(--step-lead); font-weight: 700;" data-reveal>Другие проекты MirrlyDev</h2>
-        <div class="siblings-grid" data-reveal data-delay="60">
-          <a class="sibling-link" href="./mirrly-tg-proxy.html"><div class="sibling-name">Mirrly TG Proxy</div><div class="sibling-sub">Шлюз + WARP, Android</div></a>
-          <a class="sibling-link" href="./zapret-mirrly-gui.html"><div class="sibling-name">Zapret Mirrly GUI</div><div class="sibling-sub">YouTube и Discord, Windows</div></a>
-          <a class="sibling-link" href="./mirrly.html"><div class="sibling-name">Mirrly</div><div class="sibling-sub">Экран Android, Windows</div></a>
-          <a class="sibling-link" href="./mirrlyengine.html"><div class="sibling-name">mirrlyengine</div><div class="sibling-sub">Ядро на Rust</div></a>
-          <a class="sibling-link" href="./mirrlybench.html"><div class="sibling-name">MirrlyBench</div><div class="sibling-sub">Бенчмарк, Android + CLI</div></a>
-        </div>
-      </div>
-    </section>
+    </noscript>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-notes">
-          <span>MirrlyDev, MirrlyGram</span>
-          <span>Вопросы, обсуждение релизов и поддержка пользователей в Telegram</span>
-        </div>
-        <a class="footer-top-link" href="../index.html">На главную MirrlyDev</a>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>MirrlyDev</strong>
+        <div class="section-note" style="margin-top: 4px;">Открытые проекты R1Xern · GPLv3 и MIT</div>
       </div>
-      <a class="footer-headline" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener" data-reveal>@WhyOKyHb</a>
-      <div class="footer-meta">
-        <span>R1Xern, MirrlyDev</span>
-        <span><a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">Поддержать проект</a></span>
-        <span>2026</span>
+      <div id="footerProjects" class="footer-links"></div>
+      <div class="footer-links">
+        <a href="https://t.me/WhyOKyHb" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">CloudTips</a>
+        <a href="https://tips.yandex.ru/guest/payment/3754149" target="_blank" rel="noopener">Yandex Tips</a>
+        <a href="https://dalink.to/cartneyzix" target="_blank" rel="noopener">DaLink</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="../js/project-page.js"></script>
+  <dialog id="lightboxDialog" class="app-dialog" aria-label="Просмотр изображения">
+    <div class="dialog-head">
+      <strong id="lightboxCap">Скриншот</strong>
+      <button id="lightboxClose" type="button" class="btn btn-soft btn-sm">Закрыть</button>
+    </div>
+    <img id="lightboxImg" class="dialog-img" src="" alt="" />
+    <div id="lightboxNav" class="dialog-nav">
+      <button id="lightboxPrev" type="button" class="btn btn-soft btn-sm">Назад</button>
+      <button id="lightboxNext" type="button" class="btn btn-soft btn-sm">Дальше</button>
+    </div>
+  </dialog>
+
+  <dialog id="verifierDialog" class="app-dialog" aria-label="Проверка подлинности SHA-256">
+    <div class="dialog-head">
+      <strong>Проверка подлинности файла (SHA-256)</strong>
+      <button id="verifierDialogClose" type="button" class="btn btn-soft btn-sm">Закрыть</button>
+    </div>
+    <div style="display: grid; gap: 14px;">
+      <label class="dropzone" id="apkDropZone" for="apkFileInput">
+        <span class="dropzone-title">Выберите файл или перетащите сюда</span>
+        <span class="dropzone-sub">APK, EXE, ZIP или .so всех шести проектов проверяются локально в браузере</span>
+        <input id="apkFileInput" class="sr-only" type="file" />
+      </label>
+      <div class="hash-form">
+        <input id="manualHashInput" class="hash-input" type="text" placeholder="Вставьте 64-символьный SHA-256 хеш вручную" aria-label="SHA-256" />
+        <button id="manualHashBtn" type="button" class="btn">Сверить</button>
+      </div>
+      <div id="verifierResult" class="verifier-result" hidden>
+        <div id="verifierFileMeta" style="font-weight: 600;"></div>
+        <code id="calculatedSha256" class="verifier-hash"></code>
+        <div id="statusVerdict" class="verdict-info"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../js/app.js"></script>
 </body>
 </html>

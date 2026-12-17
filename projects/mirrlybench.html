@@ -1,213 +1,120 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MirrlyBench: изолированный бенчмарк прокси для Android и ПК</title>
-  <meta name="description" content="MirrlyBench: честное сравнение прокси-движков на Android arm64-v8a и ПК CLI (Windows/Linux/macOS): скорость, задержки p50/p99, CPU/RAM, температура, дуэли и OFAT Lab." />
-  <meta name="theme-color" content="#080B10" />
+  <title>MirrlyBench — MirrlyDev</title>
+  <meta name="description" content="MirrlyBench: изолированный бенчмарк прокси для Android (arm64-v8a) и ПК CLI: скорость, задержки p50/p99, CPU/RAM, батарея, A/B дуэли и OFAT Lab." />
+  <meta name="theme-color" content="#F5F7FB" />
   <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/mirrlybench.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="MirrlyBench: бенчмарк прокси-движков для Android и ПК" />
-  <meta property="og:description" content="Замер скорости, задержек p50/p99, OS CPU, RSS и расхода батареи в изолированных процессах ОС." />
+  <meta property="og:site_name" content="MirrlyDev" />
+  <meta property="og:title" content="MirrlyBench — MirrlyDev" />
+  <meta property="og:description" content="MirrlyBench: изолированный бенчмарк прокси для Android (arm64-v8a) и ПК CLI: скорость, задержки p50/p99, CPU/RAM, батарея, A/B дуэли и OFAT Lab." />
+  <meta property="og:url" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/mirrlybench.html" />
   <meta property="og:image" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/assets/media/bench/social.png" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/media/brand/mirrlydev.jpg" />
+  <link rel="manifest" href="../manifest.json" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="../css/tokens.css" />
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/project.css" />
-  <style>:focus-visible { outline: 2px solid #00AEEF; outline-offset: 3px; }</style>
+  <link rel="stylesheet" href="../css/app.css" />
+  <style>:focus-visible { outline: 2px solid #0EA5E9; outline-offset: 2px; }</style>
 </head>
-<body data-base=".." data-project="mirrlybench">
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand-link" href="../index.html">
-        <img class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="34" height="34" />
+<body data-base=".." data-initial-tab="mirrlybench" data-accent="mirrlybench">
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <button id="brandHomeBtn" type="button" class="brand-btn" aria-label="MirrlyDev главная">
+        <img id="brandMarkImg" class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="32" height="32" />
         <span>MirrlyDev</span>
-      </a>
-      <nav class="nav-links" aria-label="Навигация проекта">
-        <a class="nav-link" href="../index.html">Все проекты</a>
-        <a class="nav-link" href="#features">Методика</a>
-        <a class="nav-link" href="#downloads">Скачать</a>
-        <a class="nav-link" href="#verifier">SHA-256</a>
-      </nav>
-      <a class="btn nav-cta" href="https://github.com/joycecurcirt539-dot/MirrlyBench" target="_blank" rel="noopener">GitHub</a>
+      </button>
+
+      <div id="tabsScroll" class="tabs-scroll">
+        <div id="tabsTrack" class="tabs-track" role="tablist" aria-label="Вкладки проектов MirrlyDev"></div>
+      </div>
+
+      <div class="topbar-tools">
+        <button id="openVerifierModalBtn" type="button" class="tool-btn" aria-label="Проверить SHA-256 файла">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="tool-label">SHA-256</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="tool-btn tool-icon-btn" aria-label="Переключить тему"></button>
+        <a class="tool-btn" href="https://github.com/joycecurcirt539-dot" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="proj-hero">
-      <div class="wrap">
-        <nav class="breadcrumb" aria-label="Путь">
-          <a href="../index.html">MirrlyDev</a>
-          <span>/</span>
-          <span>MirrlyBench</span>
-        </nav>
-
-        <div class="proj-hero-grid">
-          <div>
-            <div class="proj-id"><img class="proj-logo" src="../assets/media/bench/logo.png" alt="MirrlyBench" width="64" height="64" /><h1 class="proj-title">MirrlyBench</h1></div><div class="proj-meta-row" style="margin-top: 12px;"><span>Android + Windows CLI, GPLv3</span><span>Последний релиз <span data-release-tag class="tabular">v1.0.0</span> от <span data-release-date class="tabular">2026-12-17</span></span></div>
-            <p class="proj-lead">
-              Инструмент для воспроизводимых замеров прокси-движков на Android и ПК: пропускная способность, перцентили p50/p95/p99, системный CPU, RSS памяти и тепловой режим.
-            </p>
-            <div class="proj-meta-row">
-              <span>Изоляция: <strong>Дочерний PID ОС</strong></span>
-              <span>Сравнение: <strong>A/B дуэль и OFAT</strong></span>
-              <span>Вывод: <strong>JSON + HTML отчёт</strong></span>
-            </div>
-            <div class="proj-actions">
-              <a class="btn" data-download-primary href="https://github.com/joycecurcirt539-dot/MirrlyBench/releases/latest">Скачать v1.0.0</a>
-              <a id="releasePageLink" class="btn btn-surface" href="https://github.com/joycecurcirt539-dot/MirrlyBench/releases" target="_blank" rel="noopener">Релизы GitHub</a>
-            </div>
-          </div>
-
-          <div class="proj-social-frame" data-shutter>
-            <img src="../assets/media/bench/social.png" alt="Метрики MirrlyBench" width="640" height="320" />
-          </div>
-        </div>
+  <main class="app-main">
+    <div class="wrap">
+      <div id="tabStage" class="tab-stage"></div>
+    </div>
+    <noscript>
+      <div class="wrap" style="padding-top: 24px;">
+        <p>Для интерактивного переключения вкладок включите JavaScript. Прямые ссылки на репозитории: <a href="https://github.com/joycecurcirt539-dot">github.com/joycecurcirt539-dot</a>.</p>
       </div>
-    </section>
-
-    <section id="features" class="band-light">
-      <div class="wrap spec-grid">
-        <div>
-          <h2 class="section-heading" data-reveal>Методика замеров</h2>
-          <ul class="feature-list">
-            <li class="feature-item" data-reveal data-delay="40">
-              <span class="feature-title">Изоляция каждого движка в отдельном PID</span>
-              <span class="feature-desc">Сравниваемые библиотеки (.so/.dll) и процессы (tg-ws-proxy, mtg, telemt, cmd, attach) не делят кэши и память с самим бенчмарком.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="80">
-              <span class="feature-title">Нагрузки реального Telegram-трафика</span>
-              <span class="feature-desc">Одновременная проверка RPC-запросов, медиа-загрузки, burst-нагрузки, долгоживущих idle-соединений и cold handshake.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="120">
-              <span class="feature-title">Замеры батареи и пауза на остывание</span>
-              <span class="feature-desc">На Android фиксируются ток и температура батареи, между раундами выдерживается стабилизация, чтобы троттлинг не искажал победителя.</span>
-            </li>
-            <li class="feature-item" data-reveal data-delay="160">
-              <span class="feature-title">ПК CLI и интерактивный HTML Viewer</span>
-              <span class="feature-desc">Один бинарник mirrlybench.exe проводит A/B-дуэли и OFAT-перебор параметров, формируя JSON и наглядный HTML-отчёт.</span>
-            </li>
-          </ul>
-        </div>
-
-        <aside class="spec-panel" data-reveal data-delay="100">
-          <h3 style="font-size: var(--step-lead); font-weight: 700;">Поддерживаемые цели и метрики</h3>
-          <div class="table-wrap">
-            <table class="asset-table">
-              <tbody>
-                <tr><th>Android приложение</th><td>arm64-v8a APK (встроены эталонные бинарники)</td></tr>
-                <tr><th>ПК утилита</th><td>mirrlybench.exe (Windows x86_64 CLI + viewer)</td></tr>
-                <tr><th>Сетевые метрики</th><td>Пропускная способность, jitter, p50 / p95 / p99</td></tr>
-                <tr><th>Ресурсы ОС</th><td>User/Kernel CPU (GetProcessTimes / /proc), RSS</td></tr>
-                <tr><th>Цели дуэлей</th><td>mirrly-so, tg-ws-proxy, mtg, telemt, cmd, attach</td></tr>
-                <tr><th>Лицензия</th><td>GPLv3</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <pre><code>mirrlybench.exe duel --bin-a ./a.dll --bin-b ./b.dll --duration 60</code></pre>
-        </aside>
-      </div>
-    </section>
-
-    <section class="band-dark">
-      <div class="wrap">
-        <h2 class="section-heading" data-reveal>Режимы работы</h2>
-        <div class="screens-grid">
-          <div class="screen-card" data-reveal data-delay="40">
-            <img src="../assets/media/bench/social.png" alt="Схема A/B дуэлей MirrlyBench" width="640" height="320" loading="lazy" />
-            <span class="screen-caption">Последовательная PID-изоляция, 6-осевой радар и OFAT Config Lab</span>
-          </div>
-          <div class="screen-card" data-reveal data-delay="80">
-            <img src="../assets/media/brand/banner_profile.png" alt="Экосистема MirrlyDev" width="640" height="190" loading="lazy" />
-            <span class="screen-caption">Место MirrlyBench в тестировании ядра mirrlyengine</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="downloads" class="band-light">
-      <div class="wrap" style="display: grid; gap: 36px;">
-        <div>
-          <h2 class="section-heading" data-reveal>Файлы и контрольные суммы</h2>
-          <p class="section-lead" style="margin-top: 12px;" data-reveal data-delay="40">
-            Android APK и ПК-бинарник для последнего релиза <span data-release-tag class="tabular">v1.0.0</span>.
-          </p>
-        </div>
-
-        <div class="table-wrap" data-reveal data-delay="80">
-          <table class="asset-table">
-            <thead>
-              <tr>
-                <th>Файл / платформа</th>
-                <th>Размер</th>
-                <th>SHA-256</th>
-                <th>Загрузка</th>
-              </tr>
-            </thead>
-            <tbody id="releaseAssetsBody"></tbody>
-          </table>
-        </div>
-
-        <div id="verifier" class="verifier-box" data-ui data-reveal data-delay="120">
-          <h3 style="font-size: var(--step-lead); font-weight: 700;">Проверить файл MirrlyBench</h3>
-          <label class="dropzone" data-ui id="apkDropZone" for="apkFileInput">
-            <span class="dropzone-title">Выберите APK или EXE файл с устройства</span>
-            <span class="dropzone-sub">Проверка SHA-256 локально в браузере</span>
-            <input id="apkFileInput" type="file" class="sr-only" />
-          </label>
-          <div class="hash-check-row">
-            <input id="manualHashInput" class="hash-input" type="text" placeholder="Или вставьте 64-символьный SHA-256 хеш вручную" aria-label="Вставить SHA-256" />
-            <button id="manualHashBtn" type="button" class="btn">Сверить</button>
-          </div>
-          <div id="verifierResult" class="verifier-result" data-ui hidden>
-            <div id="verifierFileMeta" style="font-weight: 600;"></div>
-            <code id="calculatedSha256" class="verifier-hash"></code>
-            <div id="statusVerdict" class="verdict-info"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="siblings-band">
-      <div class="wrap">
-        <h2 style="font-size: var(--step-lead); font-weight: 700;" data-reveal>Другие проекты MirrlyDev</h2>
-        <div class="siblings-grid" data-reveal data-delay="60">
-          <a class="sibling-link" href="./mirrlyengine.html"><div class="sibling-name">mirrlyengine</div><div class="sibling-sub">Ядро на Rust</div></a>
-          <a class="sibling-link" href="./mirrly-tg-proxy.html"><div class="sibling-name">Mirrly TG Proxy</div><div class="sibling-sub">Шлюз + WARP, Android</div></a>
-          <a class="sibling-link" href="./mirrlygram.html"><div class="sibling-name">MirrlyGram</div><div class="sibling-sub">Telegram-клиент, Android</div></a>
-          <a class="sibling-link" href="./zapret-mirrly-gui.html"><div class="sibling-name">Zapret Mirrly GUI</div><div class="sibling-sub">YouTube и Discord, Windows</div></a>
-          <a class="sibling-link" href="./mirrly.html"><div class="sibling-name">Mirrly</div><div class="sibling-sub">Экран Android, Windows</div></a>
-        </div>
-      </div>
-    </section>
+    </noscript>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-notes">
-          <span>MirrlyDev, MirrlyBench</span>
-          <span>Вопросы, обсуждение релизов и поддержка в Telegram</span>
-        </div>
-        <a class="footer-top-link" href="../index.html">На главную MirrlyDev</a>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>MirrlyDev</strong>
+        <div class="section-note" style="margin-top: 4px;">Открытые проекты R1Xern · GPLv3 и MIT</div>
       </div>
-      <a class="footer-headline" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener" data-reveal>@WhyOKyHb</a>
-      <div class="footer-meta">
-        <span>R1Xern, MirrlyDev</span>
-        <span><a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">Поддержать проект</a></span>
-        <span>2026</span>
+      <div id="footerProjects" class="footer-links"></div>
+      <div class="footer-links">
+        <a href="https://t.me/WhyOKyHb" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">CloudTips</a>
+        <a href="https://tips.yandex.ru/guest/payment/3754149" target="_blank" rel="noopener">Yandex Tips</a>
+        <a href="https://dalink.to/cartneyzix" target="_blank" rel="noopener">DaLink</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="../js/project-page.js"></script>
+  <dialog id="lightboxDialog" class="app-dialog" aria-label="Просмотр изображения">
+    <div class="dialog-head">
+      <strong id="lightboxCap">Скриншот</strong>
+      <button id="lightboxClose" type="button" class="btn btn-soft btn-sm">Закрыть</button>
+    </div>
+    <img id="lightboxImg" class="dialog-img" src="" alt="" />
+    <div id="lightboxNav" class="dialog-nav">
+      <button id="lightboxPrev" type="button" class="btn btn-soft btn-sm">Назад</button>
+      <button id="lightboxNext" type="button" class="btn btn-soft btn-sm">Дальше</button>
+    </div>
+  </dialog>
+
+  <dialog id="verifierDialog" class="app-dialog" aria-label="Проверка подлинности SHA-256">
+    <div class="dialog-head">
+      <strong>Проверка подлинности файла (SHA-256)</strong>
+      <button id="verifierDialogClose" type="button" class="btn btn-soft btn-sm">Закрыть</button>
+    </div>
+    <div style="display: grid; gap: 14px;">
+      <label class="dropzone" id="apkDropZone" for="apkFileInput">
+        <span class="dropzone-title">Выберите файл или перетащите сюда</span>
+        <span class="dropzone-sub">APK, EXE, ZIP или .so всех шести проектов проверяются локально в браузере</span>
+        <input id="apkFileInput" class="sr-only" type="file" />
+      </label>
+      <div class="hash-form">
+        <input id="manualHashInput" class="hash-input" type="text" placeholder="Вставьте 64-символьный SHA-256 хеш вручную" aria-label="SHA-256" />
+        <button id="manualHashBtn" type="button" class="btn">Сверить</button>
+      </div>
+      <div id="verifierResult" class="verifier-result" hidden>
+        <div id="verifierFileMeta" style="font-weight: 600;"></div>
+        <code id="calculatedSha256" class="verifier-hash"></code>
+        <div id="statusVerdict" class="verdict-info"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../js/app.js"></script>
 </body>
 </html>

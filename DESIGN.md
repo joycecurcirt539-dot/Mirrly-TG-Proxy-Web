@@ -1,46 +1,25 @@
-# MirrlyDev Unified Web Design Contract
+# MirrlyDev Soft-Craft Tabbed Showcase — Design Contract
 
-Direction: `sentence-as-layout` (adapted for MirrlyDev bilingual/Russian software hub, seed `1253852828`).
-Target routes: `/` (`index.html`) and `/projects/<slug>.html` for all 6 active repositories (`Mirrly-TG-Proxy`, `MirrlyGram`, `zapret-mirrly-gui`, `Mirrly`, `mirrlyengine`, `MirrlyBench`).
+## 1. Visual Identity & Colour Tokens
+Light-first airy workspace (`#F5F7FB`) with subtle white elevated surfaces (`#FFFFFF`), whisper-soft ambient shadow (`0 1px 2px rgba(15,23,42,0.04), 0 12px 32px -16px rgba(15,23,42,0.08)`), 1px delicate hairline borders (`rgba(15,23,42,0.07)`), and a persistent Dark Mode toggle (`#0C1018` / `#141B27`).
 
-## 1. Colour System
+### Living Per-Tab Accents
+- `overview` (MirrlyDev): `#0EA5E9` (`--accent-strong: #0284C7`, soft `#E0F2FE`)
+- `mirrly-tg-proxy`: `#10B981` (`--accent-strong: #059669`, soft `#D1FAE5`)
+- `mirrlygram`: `#26A5E4` (`--accent-strong: #0284C7`, soft `#E0F4FF`)
+- `zapret-mirrly-gui`: `#F59E0B` (`--accent-strong: #B45309`, soft `#FEF3C7`)
+- `mirrly`: `#2563EB` (`--accent-strong: #1D4ED8`, soft `#DBEAFE`)
+- `mirrlyengine`: `#0891B2` (`--accent-strong: #0E7490`, soft `#CFFAFE`)
+- `mirrlybench`: `#16A34A` (`--accent-strong: #15803D`, soft `#DCFCE7`)
 
-Surfaces alternate strictly between deep dark fields and high-contrast light editorial fields, separated by tonal steps and vertical whitespace (zero gradients, zero drop shadows at rest, zero 1px decorative rules).
+## 2. Concentric Radii & Motion Discipline (Emil Kowalski)
+- Outer bento/showcase containers: `24px`
+- Inner cards & desktop screenshots: `16px`
+- Phone frames (`9:19.5` upright): `22px` outer bezel, `16px` screen crop
+- Buttons & inputs: `13px`; squircle app mascots: `16px`; tabs & pills: `999px`
+- Easing: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`
+- Tactile press: `scale(0.97)` on `:active`; GPU `translate3d` sliding pill on tabs; blur(2px) subtle crossfade on view switch; `@media (prefers-reduced-motion: reduce)` honored everywhere.
 
-| Token | Role | Value |
-| :--- | :--- | :--- |
-| `--bg` | Dark ground (Hero, Showcase, Gallery, FAQ) | `#080B10` |
-| `--surface` | Dark elevated panel (tone step) | `#121722` |
-| `--surface-2` | Dark secondary panel / hover state | `#1A2230` |
-| `--ink` | Primary ink on dark | `#F4F6FA` |
-| `--muted` | Secondary ink on dark | `#9BA8BD` |
-| `--light-bg` | Light ground (Projects, Architecture, Verifier) | `#F3F5F8` |
-| `--light-surface` | Light elevated panel (tone step) | `#E5EAF0` |
-| `--light-ink` | Primary ink on light | `#0B0F17` |
-| `--light-muted` | Secondary ink on light | `#465163` |
-| `--accent` | Brand highlight on dark | `#00AEEF` |
-| `--accent-btn` | Solid primary action fill (AA+ with `#FFFFFF`) | `#0077B6` |
-| `--accent-btn-hover` | Action hover / active fill | `#005F94` |
-| `--ok` | Verification pass status | `#0D9488` |
-| `--warn` | Notice / mismatch status | `#D97706` |
-| `--err` | Invalid / failed status | `#E11D48` |
-
-## 2. Typography
-
-* Primary display & body face: **`Onest`** (`400`, `500`, `600`, `700`).
-* Code & checksum face: **`JetBrains Mono`** — used strictly inside `<code>` / `<pre>` elements.
-* 5-step fluid type scale (`tabular-nums` on metrics, versions, file sizes):
-  * `--step-small`: `clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem)` (`14–15px`)
-  * `--step-body`: `clamp(1rem, 0.96rem + 0.2vw, 1.125rem)` (`16–18px`, line-height `1.55`)
-  * `--step-lead`: `clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem)` (`20–24px`, line-height `1.38`)
-  * `--step-head`: `clamp(2rem, 1.4rem + 2.6vw, 3.5rem)` (`32–56px`, line-height `1.04`, tracking `-0.03em`)
-  * `--step-display`: `clamp(2.35rem, 1.5rem + 4.4vw, 5rem)` (`37.6–80px`, line-height `0.98`, tracking `-0.035em`)
-* Every heading (`h1`–`h6`) fits in **2 lines or fewer** across `1440px`, `768px`, and `390px`.
-
-## 3. Spatial Frame & Geometry
-
-* Equal outer horizontal margins: `--gutter: clamp(20px, 3vw, 44px)`.
-* Max content measure: `1360px`, centered with balanced asymmetrical inner columns (no orphaned half-width text sections).
-* Section spacing: vertical padding `clamp(72px, 8vw, 128px)` so section transitions via tone flips feel decisive without dead voids.
-* Square corners (`0px`) on primary CTA buttons and showcase frames; rounded-square (`14px`) only on existing brand app icons matching Android/WinUI adaptive launcher shapes.
-* No eyebrow tags, no `01/02/03` numbering, no glassmorphism, no emoji UI chrome.
+## 3. Typography
+- Primary UI & Display face: `Onest` (`400`, `500`, `600`, `700`) + `tabular-nums` for release tags, sizes, and counts.
+- Code & SHA-256 face: `ui-monospace` strictly inside `<code>` / `<pre>`.
