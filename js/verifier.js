@@ -1,4 +1,4 @@
-import { KEYSTORE_SHA256, PROJECTS, STATIC_RELEASES, formatBytes } from "./catalog.js";
+import { KEYSTORE_SHA256, PROJECTS, STATIC_RELEASES, formatBytes } from "./catalog.js?v=20261217";
 
 function buildHashIndex(releasesBySlug) {
   const index = new Map();
