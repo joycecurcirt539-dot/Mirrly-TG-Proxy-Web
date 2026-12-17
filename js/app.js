@@ -169,9 +169,9 @@ function renderAppCard(project) {
         </div>
       </div>
 
-      <p class="app-card-desc">${project.tagline}. ${project.summary.split(".")[0]}.</p>
+      <p class="app-card-desc">${project.cardDesc || project.tagline}</p>
 
-      <div class="app-card-preview${isBanner ? " is-banner" : ""}">
+      <div class="app-card-preview">
         <img src="${resolveAsset(project.previewImage)}" alt="Обзор ${project.name}" width="560" height="315" />
       </div>
 
@@ -226,13 +226,20 @@ function renderOverviewTab() {
         </div>
       </div>
 
-      <div style="display: grid; gap: 14px;">
-        <div class="hero-visual">
-          <img src="${resolveAsset("assets/media/brand/banner_profile.png")}" alt="Экосистема MirrlyDev" width="640" height="360" />
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-inline: 4px;">
-          <span style="font-size: 0.9rem; color: var(--muted);">Каждая программа вынесена в отдельную вкладку сверху</span>
-          <a class="btn btn-accent-soft btn-sm" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener">Канал в Telegram</a>
+      <div class="hero-side">
+        <button type="button" class="hero-visual" data-open-tab="${pickerProject.slug}" aria-label="Открыть вкладку ${pickerProject.name}" style="cursor: pointer; width: 100%; padding: 0;">
+          <img src="${resolveAsset(pickerProject.socialImage)}" alt="Обзор ${pickerProject.name}" width="640" height="320" />
+        </button>
+        <div class="hero-facts">
+          <div class="hero-facts-row">
+            <span class="pill pill-accent">${pickerProject.category}</span>
+            <span class="pill">${pickerProject.platform}</span>
+            <span class="pill">${pickerProject.license}</span>
+          </div>
+          <div class="hero-facts-foot">
+            <span style="font-size: 0.9rem; color: var(--muted);">Каждая программа открывается во вкладке сверху</span>
+            <a class="btn btn-accent-soft btn-sm" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener">Канал Telegram</a>
+          </div>
         </div>
       </div>
     </section>

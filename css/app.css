@@ -410,9 +410,39 @@ pre {
 
 .hero-visual img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 2 / 1;
   display: block;
   object-fit: contain;
+  transition: transform 280ms var(--ease-out);
+}
+
+.hero-side {
+  display: grid;
+  gap: 14px;
+}
+
+.hero-facts {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.hero-facts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-facts-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 /* Quick Task Picker inside Hero / Right column */
@@ -620,15 +650,9 @@ pre {
 .app-card-preview img {
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top left;
-  transition: transform 350ms var(--ease-out);
-}
-
-.app-card-preview.is-banner img {
-  aspect-ratio: 2 / 1;
   object-fit: contain;
   object-position: center;
+  transition: transform 350ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -820,11 +844,15 @@ pre {
   object-position: top center;
 }
 
+.shot-card.is-landscape .shot-frame {
+  background-color: #0B0F17;
+}
+
 .shot-card.is-landscape .shot-frame img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top left;
+  object-fit: contain;
+  object-position: center;
 }
 
 .shot-card.is-banner .shot-frame {

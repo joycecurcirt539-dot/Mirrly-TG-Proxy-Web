@@ -31,6 +31,7 @@ export const PROJECTS = [
     category: "Прокси для Telegram",
     license: "GPLv3",
     tagline: "Локальный прокси для Telegram без системного VPN",
+    cardDesc: "Локальный шлюз MTProto и SOCKS5 на телефоне без системного VPN, плюс режим WARP MASQUE и генератор AmneziaWG.",
     summary: "Поднимает локальный шлюз MTProto FakeTLS и SOCKS5 прямо на телефоне. Пропускает только трафик Telegram, не мешает банковским приложениям и включает отдельный режим WARP MASQUE VPN с генератором AmneziaWG.",
     seoDescription: "Mirrly TG Proxy для Android: MTProto FakeTLS и SOCKS5 на базе Rust-ядра mirrlyengine без системного VPN, WARP MASQUE VPN и AmneziaWG.",
     pagePath: "projects/mirrly-tg-proxy.html",
@@ -73,6 +74,7 @@ export const PROJECTS = [
     category: "Клиент Telegram",
     license: "GPLv3",
     tagline: "Готовый клиент Telegram со встроенным прокси-ядром",
+    cardDesc: "Открытый Android-клиент на базе Telegram v13.2.2 с прокси внутри APK, историей правок сообщений, заметками и Яндекс Картами.",
     summary: "Открытый клиент на базе Telegram v13.2.2, где сетевое ядро mirrlyengine работает прямо внутри приложения. Ничего не нужно настраивать отдельно, а также есть локальная история правок сообщений, заметки и Яндекс Карты.",
     seoDescription: "MirrlyGram для Android: клиент Telegram v13.2.2 со встроенным ядром mirrlyengine, локальной историей правок, заметками и Яндекс Картами.",
     pagePath: "projects/mirrlygram.html",
@@ -112,6 +114,7 @@ export const PROJECTS = [
     category: "Утилита для Windows",
     license: "MIT",
     tagline: "Удобная оболочка для zapret в один клик",
+    cardDesc: "WinUI 3 интерфейс для zapret-discord-youtube (Flowseal): служба Windows в 1 клик, пресеты, списки хостов и встроенный TG WS Proxy.",
     summary: "Официальный WinUI 3 интерфейс для стратегий zapret-discord-youtube от Flowseal. Включает управление Windows-службой без чёрных консолей, выбор стратегий, редактор списков доменов, трей и встроенный прокси для Telegram Desktop.",
     seoDescription: "Zapret Mirrly GUI на .NET 10 и WinUI 3: удобный графический интерфейс для zapret-discord-youtube (Flowseal), управление службой Windows и TG WS Proxy.",
     pagePath: "projects/zapret-mirrly-gui.html",
@@ -153,6 +156,7 @@ export const PROJECTS = [
     category: "Управление телефоном",
     license: "GPLv3",
     tagline: "Экран Android на компьютере по USB и Wi-Fi",
+    cardDesc: "Портативное WinUI 3 приложение поверх scrcpy для вывода экрана Android на ПК по кабелю или Wi-Fi через QR-код.",
     summary: "Портативное WinUI 3 приложение поверх scrcpy для быстрого вывода экрана смартфона на Windows. Подключает телефон по кабелю или по Wi-Fi (через сканирование QR-кода) и не требует установки в систему.",
     seoDescription: "Mirrly для Windows: портативное приложение для зеркалирования и управления Android-смартфоном по USB и Wi-Fi ADB с QR-сопряжением.",
     pagePath: "projects/mirrly.html",
@@ -195,6 +199,7 @@ export const PROJECTS = [
     category: "Для разработчиков",
     license: "GPLv3",
     tagline: "Кроссплатформенное прокси-ядро на Rust",
+    cardDesc: "Общее сетевое ядро на Rust (Tokio, rustls, ring, h2) для 5 ОС: 101 C-FFI и 65 JNI функций, выравнивание ELF 16 KiB и 225 тестов.",
     summary: "Единая каноническая библиотека для всех клиентов экосистемы. Реализует SOCKS5, MTProto FakeTLS, HTTP/2 мультиплексирование и детерминированный AutoPilot на базе Tokio, rustls, ring и h2.",
     seoDescription: "mirrlyengine: кроссплатформенное прокси-ядро на Rust (Tokio, rustls, ring, h2) для Android, Windows, Linux, macOS и iOS. 101 C-FFI + 65 JNI.",
     pagePath: "projects/mirrlyengine.html",
@@ -235,6 +240,7 @@ export const PROJECTS = [
     category: "Для разработчиков",
     license: "GPLv3",
     tagline: "Изолированный замер скорости, задержек и батареи",
+    cardDesc: "Бенчмарк прокси для Android и Windows CLI: изоляция дочерних PID, p50/p95/p99, замеры CPU, RSS, нагрева и HTML-отчёт.",
     summary: "Стенд для честного сравнения прокси-движков на телефоне и ПК. Запускает каждую библиотеку или бинарник в отдельном процессе ОС, замеряет p50/p95/p99, RAM, CPU и нагрев с готовым HTML-отчётом.",
     seoDescription: "MirrlyBench: изолированный бенчмарк прокси для Android (arm64-v8a) и ПК CLI: скорость, задержки p50/p99, CPU/RAM, батарея, A/B дуэли и OFAT Lab.",
     pagePath: "projects/mirrlybench.html",
@@ -260,7 +266,8 @@ export const PROJECTS = [
     ],
     cliSnippet: "mirrlybench.exe duel --bin-a ./a.dll --bin-b ./b.dll --duration 60",
     screenshots: [
-      { src: "assets/media/bench/social.png", caption: "PID-изоляция, 6-осевой радар и OFAT Lab", kind: "banner" }
+      { src: "assets/media/bench/social.png", caption: "PID-изоляция, 6-осевой радар и OFAT Lab", kind: "banner" },
+      { src: "assets/media/brand/banner_profile.png", caption: "Роль MirrlyBench в тестировании экосистемы MirrlyDev", kind: "banner" }
     ]
   }
 ];
