@@ -1,0 +1,46 @@
+:root {
+  /* Dark editorial fields */
+  --bg: #080B10;
+  --surface: #121722;
+  --surface-2: #1A2230;
+  --ink: #F4F6FA;
+  --muted: #C4CEDF;
+
+  /* Light editorial fields */
+  --light-bg: #F3F5F8;
+  --light-surface: #E5EAF0;
+  --light-surface-2: #D8E0EA;
+  --light-ink: #0B0F17;
+  --light-muted: #2B3444;
+
+  /* Single Mirrly Blue accent */
+  --accent: #00AEEF;
+  --accent-btn: #0077B6;
+  --accent-btn-hover: #005F94;
+  --accent-ink: #FFFFFF;
+
+  /* Semantic verification status */
+  --ok: #0D9488;
+  --ok-surface: #CCFBF1;
+  --ok-ink: #0F4C46;
+  --warn: #B45309;
+  --err: #BE123C;
+
+  /* Type system: Onest for display and text */
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 5-step type scale */
+  --step-small: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --step-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-lead: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --step-head: clamp(1.85rem, 1.35rem + 2.4vw, 3.35rem);
+  --step-display: clamp(2.25rem, 1.4rem + 4.3vw, 4.75rem);
+
+  /* Spacing & measure */
+  --gutter: clamp(20px, 3vw, 44px);
+  --measure: 1360px;
+  --section-pad: clamp(64px, 7.5vw, 118px);
+  --radius-btn: 0px;
+  --radius-app: 12px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

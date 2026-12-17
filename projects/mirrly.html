@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirrly: экран Android на ПК по USB и Wi-Fi</title>
+  <meta name="description" content="Mirrly для Windows: портативное WinUI 3 приложение для зеркалирования и управления Android-смартфоном по USB и Wi-Fi ADB с подключением по QR-коду." />
+  <meta name="theme-color" content="#080B10" />
+  <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/mirrly.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Mirrly: управление экраном Android на Windows" />
+  <meta property="og:description" content="USB и Wi-Fi ADB, подключение по QR-коду, профили битрейта и частоты кадров без установки в систему." />
+  <meta property="og:image" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/assets/media/mirrly/social.png" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+  <style>:focus-visible { outline: 2px solid #00AEEF; outline-offset: 3px; }</style>
+</head>
+<body data-base=".." data-project="mirrly">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="34" height="34" />
+        <span>MirrlyDev</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация проекта">
+        <a class="nav-link" href="../index.html">Все проекты</a>
+        <a class="nav-link" href="#features">Возможности</a>
+        <a class="nav-link" href="#screens">Экраны</a>
+        <a class="nav-link" href="#downloads">Скачать</a>
+        <a class="nav-link" href="#verifier">SHA-256</a>
+      </nav>
+      <a class="btn nav-cta" href="https://github.com/joycecurcirt539-dot/Mirrly" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="proj-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Путь">
+          <a href="../index.html">MirrlyDev</a>
+          <span>/</span>
+          <span>Mirrly</span>
+        </nav>
+
+        <div class="proj-hero-grid">
+          <div>
+            <div class="proj-id"><img class="proj-logo" src="../assets/media/mirrly/logo.png" alt="Mirrly" width="64" height="64" /><h1 class="proj-title">Mirrly</h1></div><div class="proj-meta-row" style="margin-top: 12px;"><span>Windows 10 / 11 x64, GPLv3</span><span>Последний релиз <span data-release-tag class="tabular">v2.1</span> от <span data-release-date class="tabular">2026-04-22</span></span></div>
+            <p class="proj-lead">
+              Портативная графическая оболочка для трансляции экрана Android на Windows и полного управления смартфоном с клавиатуры и мыши по USB и Wi-Fi.
+            </p>
+            <div class="proj-meta-row">
+              <span>Стек: <strong>WinUI 3, C++, scrcpy</strong></span>
+              <span>Подключение: <strong>USB, mDNS, QR-код</strong></span>
+              <span>Лицензия: <strong>GPLv3</strong></span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn" data-download-primary href="https://github.com/joycecurcirt539-dot/Mirrly/releases/latest">Скачать v2.1</a>
+              <a id="releasePageLink" class="btn btn-surface" href="https://github.com/joycecurcirt539-dot/Mirrly/releases" target="_blank" rel="noopener">Релизы GitHub</a>
+            </div>
+          </div>
+
+          <div class="proj-social-frame" data-shutter>
+            <img src="../assets/media/mirrly/social.png" alt="Mirrly для Windows" width="640" height="320" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="band-light">
+      <div class="wrap spec-grid">
+        <div>
+          <h2 class="section-heading" data-reveal>Возможности</h2>
+          <ul class="feature-list">
+            <li class="feature-item" data-reveal data-delay="40">
+              <span class="feature-title">Сопряжение по Wi-Fi через QR-код</span>
+              <span class="feature-desc">Подключает Android 11+ без провода прямо из меню беспроводной отладки и запоминает сопряжённые устройства через mDNS.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="80">
+              <span class="feature-title">Профили качества и низкой задержки</span>
+              <span class="feature-desc">Отдельные пресеты для 60-120 FPS, высокого битрейта и слабого Wi-Fi без ручных консольных аргументов scrcpy.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="120">
+              <span class="feature-title">Портативный запуск без инсталлятора</span>
+              <span class="feature-desc">Все нужные компоненты (adb, scrcpy runtime, Mirrly.Native.dll) уже собраны внутри архива.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="160">
+              <span class="feature-title">Встроенная диагностика подключения</span>
+              <span class="feature-desc">Проверяет драйверы, доступность портов ADB и состояние видеопотока при проблемах с кабелем или сетью.</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="spec-panel" data-reveal data-delay="100">
+          <h3 style="font-size: var(--step-lead); font-weight: 700;">Технические характеристики</h3>
+          <div class="table-wrap">
+            <table class="asset-table">
+              <tbody>
+                <tr><th>Платформа ПК</th><td>Windows 10 / 11 x64</td></tr>
+                <tr><th>Смартфоны</th><td>Android 11+ для QR Wi-Fi (USB от Android 5.0+)</td></tr>
+                <tr><th>Нативный слой</th><td>Mirrly.Native.dll + встроенный adb и scrcpy</td></tr>
+                <tr><th>Формат поставки</th><td>Mirrly-Portable-win-x64.zip</td></tr>
+                <tr><th>Лицензия</th><td>GPLv3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screens" class="band-dark">
+      <div class="wrap">
+        <h2 class="section-heading" data-reveal>Скриншоты интерфейса</h2>
+        <div class="screens-grid">
+          <div class="screen-card" data-reveal data-delay="40">
+            <img src="../assets/media/mirrly/hub-live-preview.jpg" alt="Живой поток экрана в Mirrly" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Центр устройств с предпросмотром экрана</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="80">
+            <img src="../assets/media/mirrly/wifi-hub.jpg" alt="Wi-Fi подключение по QR-коду" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Подключение смартфона по Wi-Fi и QR-коду</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="120">
+            <img src="../assets/media/mirrly/hub-overview.jpg" alt="Обзор подключённых устройств" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Выбор профиля качества и запуск трансляции</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="160">
+            <img src="../assets/media/mirrly/diagnostics.jpg" alt="Диагностика ADB в Mirrly" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Встроенная диагностика ADB и портов</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="band-light">
+      <div class="wrap" style="display: grid; gap: 36px;">
+        <div>
+          <h2 class="section-heading" data-reveal>Файлы и контрольные суммы</h2>
+          <p class="section-lead" style="margin-top: 12px;" data-reveal data-delay="40">
+            Актуальная сборка <span data-release-tag class="tabular">v2.1</span> и контрольная сумма SHA-256.
+          </p>
+        </div>
+
+        <div class="table-wrap" data-reveal data-delay="80">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Размер</th>
+                <th>SHA-256</th>
+                <th>Загрузка</th>
+              </tr>
+            </thead>
+            <tbody id="releaseAssetsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="verifier" class="verifier-box" data-ui data-reveal data-delay="120">
+          <h3 style="font-size: var(--step-lead); font-weight: 700;">Проверить архив Mirrly-Portable</h3>
+          <label class="dropzone" data-ui id="apkDropZone" for="apkFileInput">
+            <span class="dropzone-title">Выберите ZIP-архив или перетащите сюда</span>
+            <span class="dropzone-sub">Проверка SHA-256 выполняется локально в браузере</span>
+            <input id="apkFileInput" type="file" class="sr-only" />
+          </label>
+          <div class="hash-check-row">
+            <input id="manualHashInput" class="hash-input" type="text" placeholder="Или вставьте 64-символьный SHA-256 хеш вручную" aria-label="Вставить SHA-256" />
+            <button id="manualHashBtn" type="button" class="btn">Сверить</button>
+          </div>
+          <div id="verifierResult" class="verifier-result" data-ui hidden>
+            <div id="verifierFileMeta" style="font-weight: 600;"></div>
+            <code id="calculatedSha256" class="verifier-hash"></code>
+            <div id="statusVerdict" class="verdict-info"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="siblings-band">
+      <div class="wrap">
+        <h2 style="font-size: var(--step-lead); font-weight: 700;" data-reveal>Другие проекты MirrlyDev</h2>
+        <div class="siblings-grid" data-reveal data-delay="60">
+          <a class="sibling-link" href="./mirrly-tg-proxy.html"><div class="sibling-name">Mirrly TG Proxy</div><div class="sibling-sub">Шлюз + WARP, Android</div></a>
+          <a class="sibling-link" href="./mirrlygram.html"><div class="sibling-name">MirrlyGram</div><div class="sibling-sub">Telegram-клиент, Android</div></a>
+          <a class="sibling-link" href="./zapret-mirrly-gui.html"><div class="sibling-name">Zapret Mirrly GUI</div><div class="sibling-sub">YouTube и Discord, Windows</div></a>
+          <a class="sibling-link" href="./mirrlyengine.html"><div class="sibling-name">mirrlyengine</div><div class="sibling-sub">Ядро на Rust</div></a>
+          <a class="sibling-link" href="./mirrlybench.html"><div class="sibling-name">MirrlyBench</div><div class="sibling-sub">Бенчмарк, Android + CLI</div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-notes">
+          <span>MirrlyDev, Mirrly</span>
+          <span>Вопросы, обсуждение релизов и поддержка пользователей в Telegram</span>
+        </div>
+        <a class="footer-top-link" href="../index.html">На главную MirrlyDev</a>
+      </div>
+      <a class="footer-headline" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener" data-reveal>@WhyOKyHb</a>
+      <div class="footer-meta">
+        <span>R1Xern, MirrlyDev</span>
+        <span><a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">Поддержать проект</a></span>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/project-page.js"></script>
+</body>
+</html>

@@ -1,1026 +1,428 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="mtproto">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MirrlyDev: программы для Android и Windows</title>
+  <meta name="description" content="Единый сайт проектов MirrlyDev: Mirrly TG Proxy, MirrlyGram, Zapret Mirrly GUI, Mirrly, сетевое ядро mirrlyengine на Rust и бенчмарк MirrlyBench. Прямые ссылки на релизы и проверка SHA-256." />
+  <meta name="theme-color" content="#080B10" />
+  <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/" />
 
-  <!-- Primary SEO Meta Tags -->
-  <title>Mirrly TG Proxy — Нативный MTProto & SOCKS5 Прокси для Telegram на Rust</title>
-  <meta name="description" content="Официальный сайт Mirrly TG Proxy для Android. Защитите Telegram от замедлений и цензуры без VPN, тормозов и разряда батареи. Нативное ядро на Rust Tokio, Anycast CDN и персональные Cloudflare Workers." />
-  <meta name="keywords" content="mirrly, tg proxy, mtproto proxy, socks5 telegram, прокси телеграм, telegram без vpn, быстрый телеграм, cloudflare workers telegram, rust proxy, обход замедлений телеграм, android proxy" />
-  <meta name="author" content="R1Xern (Mirrly Dev)" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy/" />
-
-  <!-- Theme Color & Mobile Settings -->
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Mirrly TG Proxy" />
-
-  <!-- Open Graph / Telegram / Social Previews -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:site_name" content="Mirrly TG Proxy" />
-  <meta property="og:url" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy/" />
-  <meta property="og:title" content="Mirrly TG Proxy — Telegram без VPN и разряда батареи" />
-  <meta property="og:description" content="Нативный асинхронный движок на Rust. Мгновенная загрузка каналов, 4K видео и HD-звонки через Anycast CDN и Cloudflare Workers." />
-  <meta property="og:image" content="assets/logo.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mirrly TG Proxy Preview" />
+  <meta property="og:site_name" content="MirrlyDev" />
+  <meta property="og:title" content="MirrlyDev: программы для Android и Windows" />
+  <meta property="og:description" content="Локальный прокси и клиент Telegram для Android, утилиты для Windows, сетевое ядро на Rust и бенчмарк." />
+  <meta property="og:url" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/" />
+  <meta property="og:image" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/assets/media/brand/banner_profile.png" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mirrly TG Proxy — Telegram без VPN и разряда батареи" />
-  <meta name="twitter:description" content="Нативный движок на Rust. Мгновенная загрузка каналов и HD-звонки через Anycast CDN и Cloudflare Workers." />
-  <meta name="twitter:image" content="assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/media/brand/mirrlydev.jpg" />
+  <link rel="manifest" href="./manifest.json" />
 
-  <!-- Favicons & Manifest -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/logo.png" />
-  <link rel="manifest" href="manifest.json" />
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Modular CSS Styles -->
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-
-  <!-- Schema.org JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Mirrly TG Proxy",
-    "operatingSystem": "Android 8.0+",
-    "applicationCategory": "CommunicationApplication",
-    "applicationSubCategory": "NetworkProxy",
-    "url": "https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy/",
-    "downloadUrl": "https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest",
-    "softwareVersion": "1.1.8.3",
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "author": {
-      "@type": "Person",
-      "name": "R1Xern",
-      "url": "https://github.com/joycecurcirt539-dot"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Сверхбыстрый нативный локальный прокси-сервер для Telegram на базе Rust Tokio с поддержкой Anycast CDN и персональных Cloudflare Workers."
-  }
-  </script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <style>:focus-visible { outline: 2px solid #00AEEF; outline-offset: 3px; }</style>
 </head>
-<body>
+<body data-base=".">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-mark" src="./assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="34" height="34" />
+        <span>MirrlyDev</span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a class="nav-link" href="#projects">Проекты</a>
+        <a class="nav-link" href="#finder">Подбор</a>
+        <a class="nav-link" href="#architecture">Архитектура</a>
+        <a class="nav-link" href="#screens">Экраны</a>
+        <a class="nav-link" href="#verifier">SHA-256</a>
+      </nav>
+      <a class="btn nav-cta" href="https://github.com/joycecurcirt539-dot" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
 
-  <!-- Dynamic CyberEnergy Background Canvas -->
-  <canvas id="cyberEnergyCanvas"></canvas>
-
-  <div class="app-wrapper">
-
-    <!-- ====================================================================
-         FIXED HEADER
-         ==================================================================== -->
-    <header class="site-header">
-      <div class="container header-container">
-        <a href="#" class="brand-link" aria-label="Mirrly TG Proxy Главная">
-          <img src="assets/logo.png" alt="Mirrly TG Proxy" class="brand-logo-img" />
-          <div class="brand-title-wrap">
-            <span class="brand-title-main">Mirrly</span>
-            <span class="brand-title-sub">TG PROXY</span>
+  <main>
+    <section class="hero-band">
+      <div class="wrap hero-inner">
+        <h1 class="hero-title">
+          Открытый софт <span class="inline-slot" data-shutter><img id="heroInlineImg" src="./assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="220" height="120" /></span> для Android и ПК
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-statement">
+            Шесть проектов с общим сетевым ядром на Rust: прокси и клиент Telegram, обход замедлений и зеркалирование экрана.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#finder">Подобрать программу</a>
+            <a class="btn btn-surface" href="#projects">Все шесть проектов</a>
           </div>
-          <span class="brand-ver-badge">v1.1.8.3</span>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <ul class="nav-links">
-          <li><a href="#why-mirrly" class="nav-link">Почему не VPN</a></li>
-          <li><a href="#features" class="nav-link">Возможности</a></li>
-          <li><a href="#worker-guide" class="nav-link">Свой Воркер</a></li>
-          <li><a href="#security" class="nav-link">Безопасность</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-        </ul>
-
-        <!-- Protocol Theme Switcher & Actions -->
-        <div class="header-actions">
-          <div class="protocol-pill-toggle" title="Переключить тему протокола">
-            <button class="protocol-tab active" data-theme="mtproto">MTProto</button>
-            <button class="protocol-tab" data-theme="socks5">SOCKS5</button>
-          </div>
-
-          <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="GitHub Repository">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GitHub ★</span>
-          </a>
-
-          <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest" class="btn btn-primary btn-sm">
-            <span>Скачать APK</span>
-          </a>
-
-          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- Mobile Sidebar Drawer & Overlay -->
-    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
-    <aside class="mobile-sidebar-drawer" id="mobileSidebar">
-      <div class="sidebar-header">
-        <a href="#" class="brand-link">
-          <img src="assets/logo.png" alt="Mirrly Logo" class="brand-logo-img" />
-          <div class="brand-title-wrap">
-            <span class="brand-title-main">Mirrly</span>
-            <span class="brand-title-sub">TG PROXY</span>
+    <section id="projects" class="band-light">
+      <div class="wrap work-layout">
+        <div class="work-stream">
+          <h2 class="section-heading" data-reveal>Проекты экосистемы</h2>
+          <div class="work-names" data-reveal data-delay="60">
+            <button type="button" class="work-name-btn is-active" data-slug="mirrly-tg-proxy" aria-pressed="true">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/tg-proxy/logo.png" alt="" width="34" height="34" />
+                <span>Mirrly TG Proxy</span>
+              </span>
+              <span class="work-platform-tag">Android</span>
+            </button>
+            <button type="button" class="work-name-btn" data-slug="mirrlygram" aria-pressed="false">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/mirrlygram/logo.png" alt="" width="34" height="34" />
+                <span>MirrlyGram</span>
+              </span>
+              <span class="work-platform-tag">Android</span>
+            </button>
+            <button type="button" class="work-name-btn" data-slug="zapret-mirrly-gui" aria-pressed="false">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/zapret/logo.png" alt="" width="34" height="34" />
+                <span>Zapret Mirrly GUI</span>
+              </span>
+              <span class="work-platform-tag">Windows</span>
+            </button>
+            <button type="button" class="work-name-btn" data-slug="mirrly" aria-pressed="false">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/mirrly/logo.png" alt="" width="34" height="34" />
+                <span>Mirrly</span>
+              </span>
+              <span class="work-platform-tag">Windows</span>
+            </button>
+            <button type="button" class="work-name-btn" data-slug="mirrlyengine" aria-pressed="false">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/engine/logo.png" alt="" width="34" height="34" />
+                <span>mirrlyengine</span>
+              </span>
+              <span class="work-platform-tag">Rust Core</span>
+            </button>
+            <button type="button" class="work-name-btn" data-slug="mirrlybench" aria-pressed="false">
+              <span class="work-name-left">
+                <img class="work-thumb" src="./assets/media/bench/logo.png" alt="" width="34" height="34" />
+                <span>MirrlyBench</span>
+              </span>
+              <span class="work-platform-tag">Android, CLI</span>
+            </button>
           </div>
-          <span class="brand-ver-badge">v1.1.8.3</span>
-        </a>
-        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Закрыть меню">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="sidebar-body">
-        <div class="sidebar-section-title">ПРОТОКОЛ ПРИЛОЖЕНИЯ</div>
-        <div class="protocol-pill-toggle sidebar-protocol-toggle">
-          <button class="protocol-tab active" data-theme="mtproto">MTProto</button>
-          <button class="protocol-tab" data-theme="socks5">SOCKS5</button>
+          <p class="work-meta-line" data-reveal data-delay="120">
+            Нажмите или наведите на название, чтобы увидеть описание, актуальный релиз и прямую ссылку на скачивание.
+          </p>
         </div>
 
-        <div class="sidebar-section-title" style="margin-top: 18px;">НАВИГАЦИЯ</div>
-        <ul class="sidebar-nav-list">
-          <li>
-            <a href="#why-mirrly" class="sidebar-nav-link">
-              <span class="s-nav-icon">⚡</span>
-              <span>Почему не VPN</span>
-            </a>
-          </li>
-          <li>
-            <a href="#features" class="sidebar-nav-link">
-              <span class="s-nav-icon">🚀</span>
-              <span>Возможности</span>
-            </a>
-          </li>
-          <li>
-            <a href="#worker-guide" class="sidebar-nav-link">
-              <span class="s-nav-icon">☁️</span>
-              <span>Свой Воркер</span>
-            </a>
-          </li>
-          <li>
-            <a href="#security" class="sidebar-nav-link">
-              <span class="s-nav-icon">🛡️</span>
-              <span>Безопасность</span>
-            </a>
-          </li>
-          <li>
-            <a href="#faq" class="sidebar-nav-link">
-              <span class="s-nav-icon">❓</span>
-              <span>Частые вопросы</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="sidebar-actions">
-          <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest" class="btn btn-primary btn-md light-sweep" style="width: 100%; justify-content: center;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-            </svg>
-            <span>Скачать APK (v1.1.8.3)</span>
-          </a>
-
-          <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-md" style="width: 100%; justify-content: center;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GitHub Репозиторий ★</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="sidebar-footer">
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">
-          <span class="t-pill-dot green"></span>
-          <span>Rust Tokio • GNU GPLv3 • 2026</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ====================================================================
-         SECTION 1: HERO (MAIN SCREEN)
-         ==================================================================== -->
-    <main>
-      <section class="hero-section">
-        <div class="container">
-          <div class="hero-split-grid">
-            <!-- Left: Punchy Text & Actions -->
-            <div class="hero-left-content reveal-on-scroll">
-              <div class="hero-badge-wrap">
-                <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest" target="_blank" rel="noopener noreferrer" class="hero-status-pill">
-                  <span class="pulse-dot"></span>
-                  <span>Mirrly v1.1.8.3 Active &bull; Rust Tokio Core &bull; Anycast CDN</span>
-                </a>
-              </div>
-
-              <h1 class="hero-title">
-                Защитите свой Telegram <br />
-                <span class="hero-gradient-text">без VPN, тормозов и разряда батареи.</span>
-              </h1>
-
-              <p class="hero-subtitle">
-                Нативный асинхронный движок на Rust Tokio. Мгновенная загрузка каналов, 4K видео и кристальные HD-звонки через 20+ Anycast CDN серверов и персональные Cloudflare Workers.
-              </p>
-
-              <div class="hero-actions">
-                <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest" class="btn btn-primary btn-lg light-sweep">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                  </svg>
-                  <span>Скачать APK (v1.1.8.3)</span>
-                </a>
-
-                <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  <span>GitHub Репозиторий ★</span>
-                </a>
-              </div>
-
-              <div class="hero-checklist">
-                <div class="hero-checklist-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                  <span>Android 8.0+ (ARM64 / ARMv7 / x86_64)</span>
-                </div>
-                <div class="hero-checklist-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                  <span>0% Рекламы и Подписок</span>
-                </div>
-                <div class="hero-checklist-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                  <span>100% Open Source (GPLv3)</span>
-                </div>
-              </div>
-
-              <!-- Micro Telemetry Live Strip -->
-              <div class="hero-telemetry-strip">
-                <div class="telemetry-pill">
-                  <span class="t-pill-dot green"></span>
-                  <span class="t-pill-label">Ядро:</span>
-                  <span class="t-pill-val">Rust Tokio Async</span>
-                </div>
-                <div class="telemetry-pill">
-                  <span class="t-pill-dot cyan"></span>
-                  <span class="t-pill-label">Anycast RTT:</span>
-                  <span class="t-pill-val">24 мс</span>
-                </div>
-                <div class="telemetry-pill">
-                  <span class="t-pill-dot purple"></span>
-                  <span class="t-pill-label">Батарея:</span>
-                  <span class="t-pill-val">0% оверхед</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Interactive Smartphone Stage -->
-            <div class="hero-right-stage reveal-on-scroll delay-1">
-              <div class="hero-mockup-showcase">
-                <div class="hero-floating-badge badge-top-left">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  <div>
-                    <strong>FakeTLS DD/EE</strong>
-                    <span>DPI Bypass Active</span>
-                  </div>
-                </div>
-
-                <div class="hero-floating-badge badge-bottom-right">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00FF87" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <div>
-                    <strong>Happy Eyeballs v2</strong>
-                    <span>80ms failover</span>
-                  </div>
-                </div>
-
-                <!-- Phone AMOLED Frame -->
-                <div class="phone-mockup-wrapper">
-                  <div class="phone-screen-viewport">
-                    <img id="phoneScreenImg" src="assets/screens/mtproto/home.jpg" alt="Mirrly App Screen" class="phone-screen-img" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- 12-Screen Selector Bar -->
-              <div class="hero-screen-selector-bar">
-                <div class="screen-selector-header">
-                  <span class="screen-selector-title">12 экранов приложения:</span>
-                  <div class="screen-nav-arrows">
-                    <button class="screen-arrow-btn" id="screenPrevBtn" aria-label="Предыдущий экран" title="Предыдущий экран">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                    </button>
-                    <button class="screen-arrow-btn" id="screenNextBtn" aria-label="Следующий экран" title="Следующий экран">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="screen-chips-scroll" id="screenChipsScroll">
-                  <button class="screen-chip-btn active" data-screen="home">1. Главный</button>
-                  <button class="screen-chip-btn" data-screen="network_quality">2. Качество сети</button>
-                  <button class="screen-chip-btn" data-screen="workers_manager">3. Воркеры</button>
-                  <button class="screen-chip-btn" data-screen="qr_scanner">4. QR-Сканер</button>
-                  <button class="screen-chip-btn" data-screen="traffic_analytics">5. Аналитика DC</button>
-                  <button class="screen-chip-btn" data-screen="settings">6. Настройки</button>
-                  <button class="screen-chip-btn" data-screen="logs">7. Логи</button>
-                  <button class="screen-chip-btn" data-screen="history">8. История</button>
-                  <button class="screen-chip-btn" data-screen="sleep_timer">9. Таймер сна</button>
-                  <button class="screen-chip-btn" data-screen="update">10. Обновления</button>
-                  <button class="screen-chip-btn" data-screen="testing">11. Тестирование</button>
-                  <button class="screen-chip-btn" data-screen="hall_of_fame">12. Зал Славы</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Symmetrical 4-Column Trust Strip -->
-          <div class="trust-strip-grid reveal-on-scroll delay-3">
-            <div class="trust-item-card">
-              <div class="trust-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="16" height="10" rx="2" ry="2"/>
-                  <path d="M22 11v2M6 11v2M10 11v2M14 11v2"/>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-card-title">0% разряда батареи</div>
-                <div class="trust-card-desc">0 мАч в фоне, холодный процессор без фонового VPN</div>
-              </div>
-            </div>
-
-            <div class="trust-item-card">
-              <div class="trust-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11"/>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-card-title">Банки работают напрямую</div>
-                <div class="trust-card-desc">Сбербанк, Т-Банк и Госуслуги открываются без капч</div>
-              </div>
-            </div>
-
-            <div class="trust-item-card">
-              <div class="trust-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-card-title">20+ Anycast CDN узлов</div>
-                <div class="trust-card-desc">Алгоритм Happy Eyeballs v2 с переключением за 80 мс</div>
-              </div>
-            </div>
-
-            <div class="trust-item-card">
-              <div class="trust-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="trust-card-title">FakeTLS & Zero-Logs</div>
-                <div class="trust-card-desc">Шифрование трафика и полный иммунитет к DPI блокировкам</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 2: WHY NOT VPN (CARD BATTLE & CALCULATOR)
-           ==================================================================== -->
-      <section class="section-wrapper" id="why-mirrly">
-        <div class="container">
-          <div class="section-header reveal-on-scroll">
-            <span class="badge-chip section-tag">СРАВНЕНИЕ АРХИТЕКТУР</span>
-            <h2 class="section-title">Почему системный VPN проигрывает Mirrly</h2>
-            <p class="section-desc">Обычный VPN перехватывает весь трафик смартфона, ломает банковские приложения и высаживает батарею. Mirrly работает точечно через нативное ядро Tokio.</p>
-          </div>
-
-          <div class="battle-layout">
-            <!-- Versus Cards Split -->
-            <div class="battle-versus-grid reveal-on-scroll">
-              <!-- VPN Side -->
-              <div class="frosted-card battle-card vpn-side">
-                <div>
-                  <div class="battle-header">
-                    <span class="battle-name" style="color: #FF8A80;">Обычный VPN</span>
-                    <span class="battle-badge badge-bad">Устарело</span>
-                  </div>
-                  <ul class="battle-list">
-                    <li class="battle-item">
-                      <span class="battle-icon-bad">&times;</span>
-                      <span><strong>20–35% расхода батареи</strong> из-за постоянного VPN-туннеля</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-bad">&times;</span>
-                      <span><strong>Блокирует банки и сервисы</strong> (Сбер, Госуслуги, доставка)</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-bad">&times;</span>
-                      <span><strong>Зависает на 15–30 сек</strong> при переключении с Wi-Fi на 4G</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-bad">&times;</span>
-                      <span><strong>Подписки и реклама</strong> за каждый гигабайт трафика</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-bad">&times;</span>
-                      <span><strong>Искажает аудио</strong> в Telegram-звонках</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Mirrly Side -->
-              <div class="frosted-card battle-card mirrly-side">
-                <div>
-                  <div class="battle-header">
-                    <span class="battle-name" style="color: var(--color-primary);">Mirrly TG Proxy</span>
-                    <span class="battle-badge badge-best">Выбор 2026</span>
-                  </div>
-                  <ul class="battle-list">
-                    <li class="battle-item">
-                      <span class="battle-icon-good">&check;</span>
-                      <span><strong>0% фонового расхода</strong> батареи и нулевой нагрев устройства</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-good">&check;</span>
-                      <span><strong>Все банки работают на 100%</strong> (проксируется только TG)</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-good">&check;</span>
-                      <span><strong>Сброс сокетов за 80 мс</strong> без зависаний «Обновление...»</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-good">&check;</span>
-                      <span><strong>100% бесплатно</strong>, Open Source (GPLv3) и без единого баннера</span>
-                    </li>
-                    <li class="battle-item">
-                      <span class="battle-icon-good">&check;</span>
-                      <span><strong>HD Voice MOS 4.22</strong> в выделенном режиме SOCKS5</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Battery Calculator -->
-            <div class="frosted-card calc-card-wrapper reveal-on-scroll delay-1">
-              <div>
-                <div class="calc-header">
-                  <h3 style="font-size: 1.15rem; font-weight: 800;">Калькулятор батареи</h3>
-                  <span class="badge-chip badge-accent" id="hoursDisplay">5 часов / день</span>
-                </div>
-                <p style="margin-bottom: 18px; font-size: 0.88rem; color: var(--text-secondary);">Сколько часов в день вы активно пользуетесь Telegram?</p>
-
-                <div class="calc-slider-wrap">
-                  <input type="range" id="hoursSlider" min="1" max="16" value="5" class="custom-slider" />
-                </div>
-
-                <div class="calc-stats-grid">
-                  <div class="calc-stat-box">
-                    <span class="stat-label">Потеря от VPN</span>
-                    <span class="stat-value text-orange" id="vpnDrainDisplay">-13% батареи</span>
-                    <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; display: block;">+ нагрев корпуса</span>
-                  </div>
-                  <div class="calc-stat-box highlight">
-                    <span class="stat-label">Потеря от Mirrly</span>
-                    <span class="stat-value text-cyan">&lt; 0.5% батареи</span>
-                    <span style="font-size: 0.72rem; color: var(--color-success); margin-top: 4px; display: block;">0 мАч в фоне</span>
-                  </div>
-                </div>
-              </div>
-
-              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.84rem; color: var(--text-secondary);">Экономия времени на загрузке:</span>
-                <strong style="color: var(--color-primary); font-family: var(--font-mono);" id="savedTimeDisplay">~12 мин/день</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 3: CORE FEATURES (BENTO GRID)
-           ==================================================================== -->
-      <section class="section-wrapper" id="features">
-        <div class="container">
-          <div class="section-header reveal-on-scroll">
-            <span class="badge-chip section-tag">ТЕХНИЧЕСКАЯ АРХИТЕКТУРА</span>
-            <h2 class="section-title">Создано на Rust для абсолютной стабильности</h2>
-            <p class="section-desc">Каждая строчка кода ядра оптимизирована под минимальный отклик и мгновенный коннект без разрыва соединения при смене сетей.</p>
-          </div>
-
-          <div class="bento-grid">
-            <!-- Bento Item 1: Wide Rust Tokio Core -->
-            <div class="frosted-card bento-card span-2 light-sweep reveal-on-scroll">
-              <div>
-                <div class="bento-top" style="margin-bottom: 14px;">
-                  <div class="bento-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="4" width="16" height="16" rx="2"/>
-                      <rect x="9" y="9" width="6" height="6"/>
-                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-                    </svg>
-                  </div>
-                  <span class="bento-tag">RUST TOKIO RUNTIME</span>
-                </div>
-                <h3 class="bento-title">Многопоточное асинхронное ядро Rust Tokio</h3>
-                <p class="bento-desc">
-                  Полное отсутствие сборщиков мусора (GC) и пауз. Ядро прокачивает 4K-медиафайлы со скоростью физического интернет-канала через кольцевой буфер и zero-copy сокеты.
-                </p>
-              </div>
-
-              <!-- Pipeline Micro Scheme -->
-              <div class="bento-pipeline">
-                <div class="bento-pipe-node">
-                  <span class="pipe-title">Telegram Client</span>
-                  <span class="pipe-sub">127.0.0.1:1443</span>
-                </div>
-                <span class="pipe-arrow">&xrarr;</span>
-                <div class="bento-pipe-node">
-                  <span class="pipe-title">Tokio Kernel</span>
-                  <span class="pipe-sub">Zero-Copy Buffer</span>
-                </div>
-                <span class="pipe-arrow">&xrarr;</span>
-                <div class="bento-pipe-node">
-                  <span class="pipe-title">DoH Resolver</span>
-                  <span class="pipe-sub">DNS-over-HTTPS</span>
-                </div>
-                <span class="pipe-arrow">&xrarr;</span>
-                <div class="bento-pipe-node">
-                  <span class="pipe-title">Cloudflare Anycast</span>
-                  <span class="pipe-sub">WSS / TCP Socket</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bento Item 2: Anycast Race -->
-            <div class="frosted-card bento-card light-sweep reveal-on-scroll delay-1">
-              <div>
-                <div class="bento-top" style="margin-bottom: 14px;">
-                  <div class="bento-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                    </svg>
-                  </div>
-                  <span class="bento-tag">80 MS FAILOVER</span>
-                </div>
-                <h3 class="bento-title">Ступенчатый Anycast Race</h3>
-                <p class="bento-desc">
-                  Параллельный опрос 20+ серверов по алгоритму Happy Eyeballs v2 с гистерезисом 60 мс для мгновенного выбора наибыстрейшего маршрута.
-                </p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-primary); display: flex; align-items: center; gap: 6px;">
-                <span class="led-indicator"></span> <span>Auto-healing сокетов активен</span>
-              </div>
-            </div>
-
-            <!-- Bento Item 3: HD Voice -->
-            <div class="frosted-card bento-card light-sweep reveal-on-scroll">
-              <div>
-                <div class="bento-top" style="margin-bottom: 14px;">
-                  <div class="bento-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 18v-6a9 9 0 0118 0v6"/>
-                      <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
-                    </svg>
-                  </div>
-                  <span class="bento-tag">MOS 4.22 / 5.00</span>
-                </div>
-                <h3 class="bento-title">Кристальные HD-звонки</h3>
-                <p class="bento-desc">
-                  Выделенный аудио-туннель SOCKS5 с TCP_NODELAY устраняет эхо, задержки и микро-фризы при голосовой и видеосвязи.
-                </p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: #00FF87;">
-                &bull; Чистый голосовой поток без потерь пакетов
-              </div>
-            </div>
-
-            <!-- Bento Item 4: Presets -->
-            <div class="frosted-card bento-card light-sweep reveal-on-scroll delay-1">
-              <div>
-                <div class="bento-top" style="margin-bottom: 14px;">
-                  <div class="bento-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09zM12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6.05 11z"/>
-                    </svg>
-                  </div>
-                  <span class="bento-tag">WSPOOL PROFILES</span>
-                </div>
-                <h3 class="bento-title">5 пресетов скорости</h3>
-                <p class="bento-desc">
-                  От «Эко» (128 КБ буфер для слабого мобильного интернета) до «Ультра» (2 МБ кольцевой буфер и 16 сокетов для моментальной загрузки 4K-видео).
-                </p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
-                Эко &bull; Баланс &bull; Турбо &bull; Ультра &bull; Авто
-              </div>
-            </div>
-
-            <!-- Bento Item 5: FakeTLS Security -->
-            <div class="frosted-card bento-card light-sweep reveal-on-scroll delay-2">
-              <div>
-                <div class="bento-top" style="margin-bottom: 14px;">
-                  <div class="bento-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                      <path d="M7 11V7a5 5 0 0110 0v4"/>
-                    </svg>
-                  </div>
-                  <span class="bento-tag">ANTI-DPI MASK</span>
-                </div>
-                <h3 class="bento-title">FakeTLS маскировка и Zero-Logs</h3>
-                <p class="bento-desc">
-                  Генерация ключей с префиксами dd/ee маскирует трафик под обычный HTTPS к доверенным доменам. Провайдер видит лишь стандартный веб-трафик.
-                </p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-primary);">
-                &bull; 100% устойчивость к ТСПУ и DPI фильтрам
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 4: CLOUDFLARE WORKER GUIDE & PING TESTER
-           ==================================================================== -->
-      <section class="section-wrapper" id="worker-guide">
-        <div class="container">
-          <div class="section-header reveal-on-scroll">
-            <span class="badge-chip section-tag">ЛИЧНЫЙ ШЛЮЗ</span>
-            <h2 class="section-title">Бесплатный Cloudflare Worker за 3 минуты</h2>
-            <p class="section-desc">Разверните свой личный прокси-сервер на серверах Cloudflare со 100 000 бесплатных запросов каждый день и забудьте о блокировках.</p>
-          </div>
-
-          <div class="guide-split-layout reveal-on-scroll">
-            <!-- Left: Deploy Methods Tabs & Code -->
-            <div class="frosted-card">
-              <div class="guide-tabs-nav">
-                <button class="guide-tab-btn active" data-target="guideStepPowerShell">Автодеплой (PowerShell)</button>
-                <button class="guide-tab-btn" data-target="guideStepManual">Через браузер</button>
-                <button class="guide-tab-btn" data-target="guideStepCode">Исходный worker.js</button>
-              </div>
-
-              <!-- Step 1: PowerShell -->
-              <div class="guide-step-content" id="guideStepPowerShell">
-                <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 0.9rem;">Вставьте одну команду в PowerShell для автоматической сборки и публикации воркера через официальный Wrangler CLI:</p>
-                <div class="terminal-window">
-                  <div class="terminal-header">
-                    <div class="terminal-dots">
-                      <span class="t-dot red"></span>
-                      <span class="t-dot yellow"></span>
-                      <span class="t-dot green"></span>
-                    </div>
-                    <span class="terminal-title">PowerShell &bull; One-Click Deploy</span>
-                    <button class="copy-btn copy-trigger" data-copy-text="irm https://raw.githubusercontent.com/joycecurcirt539-dot/Mirrly-TG-Proxy/main/deploy.ps1 | iex" data-toast-msg="Команда PowerShell скопирована!">Скопировать</button>
-                  </div>
-                  <div class="terminal-body">
-                    <span style="color: var(--color-primary); font-weight: 700;">PS C:\&gt;</span> <span style="color: #FFFFFF;">irm https://raw.githubusercontent.com/joycecurcirt539-dot/Mirrly-TG-Proxy/main/deploy.ps1 | iex</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 2: Browser Manual -->
-              <div class="guide-step-content" id="guideStepManual" style="display: none;">
-                <ol style="padding-left: 20px; line-height: 1.8; color: var(--text-secondary); font-size: 0.88rem;">
-                  <li>Зарегистрируйтесь на <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">dash.cloudflare.com</a> (бесплатно, без привязки карт).</li>
-                  <li>Перейдите в <strong>Workers & Pages</strong> ➔ <strong>Create application</strong> ➔ <strong>Create Worker</strong>.</li>
-                  <li>Нажмите <strong>Deploy</strong>, затем <strong>Edit code</strong>, вставьте скрипт из вкладки «worker.js» и сохраните.</li>
-                  <li>Скопируйте полученную ссылку (например, <code>my-worker.workers.dev</code>) и вставьте в приложении.</li>
-                </ol>
-              </div>
-
-              <!-- Step 3: Script Code -->
-              <div class="guide-step-content" id="guideStepCode" style="display: none;">
-                <div class="terminal-window">
-                  <div class="terminal-header">
-                    <div class="terminal-dots">
-                      <span class="t-dot red"></span>
-                      <span class="t-dot yellow"></span>
-                      <span class="t-dot green"></span>
-                    </div>
-                    <span class="terminal-title">worker.js</span>
-                    <button class="copy-btn copy-trigger" data-copy-text="// Mirrly Official Cloudflare Worker
-import { connect } from 'cloudflare:sockets';
-export default {
-  async fetch(req) {
-    if (req.headers.get('Upgrade') !== 'websocket') {
-      return new Response('Mirrly TG Proxy Gateway Active', { status: 200 });
-    }
-    const [client, server] = Object.values(new WebSocketPair());
-    server.accept();
-    return new Response(null, { status: 101, webSocket: client });
-  }
-};" data-toast-msg="Скрипт worker.js скопирован!">Скопировать</button>
-                  </div>
-                  <div class="terminal-body">
-                    <pre><code><span style="color: #64748B;">// Mirrly Cloudflare Worker Gateway</span>
-<span style="color: #F43F5E;">import</span> { connect } <span style="color: #F43F5E;">from</span> <span style="color: #10B981;">'cloudflare:sockets'</span>;
-
-<span style="color: #F43F5E;">export default</span> {
-  <span style="color: #38BDF8;">async</span> <span style="color: #A78BFA;">fetch</span>(req) {
-    <span style="color: #F43F5E;">if</span> (req.headers.get(<span style="color: #10B981;">'Upgrade'</span>) !== <span style="color: #10B981;">'websocket'</span>) {
-      <span style="color: #F43F5E;">return new</span> <span style="color: #38BDF8;">Response</span>(<span style="color: #10B981;">'Mirrly Active'</span>, { status: <span style="color: #F59E0B;">200</span> });
-    }
-    <span style="color: #F43F5E;">const</span> [client, server] = Object.values(<span style="color: #F43F5E;">new</span> <span style="color: #38BDF8;">WebSocketPair</span>());
-    server.accept();
-    <span style="color: #F43F5E;">return new</span> <span style="color: #38BDF8;">Response</span>(<span style="color: #F43F5E;">null</span>, { status: <span style="color: #F59E0B;">101</span>, webSocket: client });
-  }
-};</code></pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Anycast Ping Tester Simulator -->
-            <div class="frosted-card ping-tester-box">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
-                <h4 style="font-size: 1.05rem;">Резервные узлы Anycast CDN</h4>
-                <button class="btn btn-outline btn-sm" id="startPingTestBtn">Тест задержки</button>
-              </div>
-
-              <div class="ping-worker-list">
-                <div class="ping-worker-item">
-                  <div class="worker-name-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-                    <span>Mirrly Основной (Brawny Singer)</span>
-                  </div>
-                  <span class="worker-ping-val">28 мс</span>
-                </div>
-                <div class="ping-worker-item">
-                  <div class="worker-name-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-                    <span>Mirrly Альфа (Alfa-J)</span>
-                  </div>
-                  <span class="worker-ping-val">32 мс</span>
-                </div>
-                <div class="ping-worker-item">
-                  <div class="worker-name-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-                    <span>Mirrly Бета (Beta Gateway)</span>
-                  </div>
-                  <span class="worker-ping-val">35 мс</span>
-                </div>
-                <div class="ping-worker-item">
-                  <div class="worker-name-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-                    <span>Mirrly Гамма (Tammist)</span>
-                  </div>
-                  <span class="worker-ping-val">24 мс</span>
-                </div>
-                <div class="ping-worker-item">
-                  <div class="worker-name-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-                    <span>Mirrly Дельта (Delta Relay)</span>
-                  </div>
-                  <span class="worker-ping-val">41 мс</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 6: SECURITY & SHA-256 VERIFICATION
-           ==================================================================== -->
-      <section class="section-wrapper" id="security">
-        <div class="container">
-          <div class="section-header reveal-on-scroll">
-            <span class="badge-chip section-tag">ПРОЗРАЧНОСТЬ И БЕЗОПАСНОСТЬ</span>
-            <h2 class="section-title">Верификация подлинности APK</h2>
-            <p class="section-desc">Каждый официальный релиз подписывается криптографическим ключом разработчика R1Xern и проверяется встроенным модулем SignatureVerifier.</p>
-          </div>
-
-          <div class="security-split-layout reveal-on-scroll">
-            <!-- Left: SHA-256 Reference Cards -->
-            <div class="frosted-card">
-              <h3 style="margin-bottom: 12px; font-size: 1.15rem;">Официальный отпечаток ключа разработчика:</h3>
-              <div class="code-box" style="margin-bottom: 20px;">
-                <div class="code-header">
-                  <span class="code-title">Signing Certificate SHA-256</span>
-                  <button class="copy-btn copy-trigger" data-copy-text="97:73:5C:0A:20:70:7F:D4:E4:BD:93:A2:D8:48:CA:91:9A:C5:40:45:4A:62:16:E8:CC:7D:43:4F:1F:9F:0A:96" data-toast-msg="Отпечаток сертификата скопирован!">Скопировать</button>
-                </div>
-                <code style="word-break: break-all; color: var(--color-primary); font-size: 0.8rem;">97:73:5C:0A:20:70:7F:D4:E4:BD:93:A2:D8:48:CA:91:9A:C5:40:45:4A:62:16:E8:CC:7D:43:4F:1F:9F:0A:96</code>
-              </div>
-
-              <h3 style="margin-bottom: 12px; font-size: 1.15rem;">SHA-256 официального APK v1.1.8.3:</h3>
-              <div class="code-box">
-                <div class="code-header">
-                  <span class="code-title">app-release.apk SHA-256</span>
-                  <button class="copy-btn copy-trigger" data-copy-text="E590DD61BDCC4466532BC0FC1B784DE3147F8C0D6BAAEC4D88251E2C0ECB51F3" data-toast-msg="SHA-256 APK скопирован!">Скопировать</button>
-                </div>
-                <code style="word-break: break-all; color: #00FF87; font-size: 0.8rem;">E590DD61BDCC4466532BC0FC1B784DE3147F8C0D6BAAEC4D88251E2C0ECB51F3</code>
-              </div>
-            </div>
-
-            <!-- Right: In-Browser SHA-256 Verifier (Drag & Drop) -->
-            <div class="frosted-card">
-              <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Проверка скачанного файла прямо в браузере:</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">Перетащите .apk файл сюда — браузер рассчитает SHA-256 через Web Crypto API локально без отправки в сеть.</p>
-
-              <div class="drop-zone" id="apkDropZone">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px;">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                </svg>
-                <p style="font-weight: 600; font-size: 0.9rem;">Перетащите файл .apk сюда или <label for="apkFileInput" class="file-browse-link">выберите на устройстве</label></p>
-                <input type="file" id="apkFileInput" accept=".apk" class="hidden-file-input" />
-              </div>
-
-              <div class="verifier-result" id="verifierResult" style="display: none; margin-top: 16px;">
-                <div class="code-box">
-                  <span class="code-title" style="margin-bottom: 6px; display: block;">Рассчитанный SHA-256:</span>
-                  <code id="calculatedSha256" style="word-break: break-all; color: #FFFFFF; font-size: 0.8rem;">...</code>
-                </div>
-                <div id="statusVerdict"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 7: FAQ ACCORDION
-           ==================================================================== -->
-      <section class="section-wrapper" id="faq">
-        <div class="container">
-          <div class="section-header reveal-on-scroll">
-            <span class="badge-chip section-tag">ВОПРОСЫ И ОТВЕТЫ</span>
-            <h2 class="section-title">Часто задаваемые вопросы</h2>
-            <p class="section-desc">Все, что нужно знать о работе прокси, безопасности данных и совместимости со смартфонами.</p>
-          </div>
-
-          <div class="faq-accordion reveal-on-scroll">
-            <!-- Question 1 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Законно ли использовать Mirrly TG Proxy?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Да, абсолютно законно. Приложение использует стандартные официальные протоколы проксирования (MTProto и SOCKS5), созданные разработчиками Telegram. Приложение не взламывает сети и не нарушает законы.</p>
-              </div>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Почему не перестают работать Сбербанк, Т-Банк и Госуслуги?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Обычные VPN перехватывают весь трафик смартфона, из-за чего банки видят чужой IP-адрес и блокируют вход. Mirrly работает как точечный локальный шлюз: он ускоряет исключительно трафик Telegram, а все банковские приложения работают напрямую на полной скорости вашего оператора связи.</p>
-              </div>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>В чем главное отличие от обычных VPN-сервисов?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>1. Расход батареи: меньше 1% в сутки против 20–35% у VPN.<br>2. Температура: смартфон остается холодным.<br>3. Удобство: вам больше не нужно постоянно включать и выключать прокси при оплате покупок или вызове такси.</p>
-              </div>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Будут ли работать голосовые и видеозвонки?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Да! Для этого переключите тумблер в режим <strong>SOCKS5</strong>. Он открывает прямой туннель к серверам аудиозвонков Telegram через Cloudflare Workers, обеспечивая кристально чистый звук без задержек.</p>
-              </div>
-            </div>
-
-            <!-- Question 5 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Сколько это стоит и есть ли скрытые подписки?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Приложение полностью бесплатное. В нем нет подписок, платных ограничений и рекламы. Это открытый проект сообщества под лицензией GNU General Public License v3 (GPLv3).</p>
-              </div>
-            </div>
-
-            <!-- Question 6 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Видит ли разработчик мою личную переписку или пароли?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Нет, это технически невозможно. Все сообщения и медиафайлы защищены сквозным шифрованием Telegram (MTProto). Прокси видит только непроницаемый поток зашифрованных байт.</p>
-              </div>
-            </div>
-
-            <!-- Question 7 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Что делать, если при выходе из дома пропала связь?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Ничего делать не нужно! В движок Mirrly встроен алгоритм ResetNetworkSockets. При смене Wi-Fi на LTE приложение автоматически перезапускает сокеты за 80 миллисекунд.</p>
-              </div>
-            </div>
-
-            <!-- Question 8 -->
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>Как убедиться, что приложение не содержит вирусов?</span>
-                <svg class="faq-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="faq-answer">
-                <p>Весь исходный код приложения открыт на GitHub. Вы можете проверить контрольные суммы SHA-256 в разделе «Безопасность» выше и сравнить их со скачанным APK-файлом.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SECTION 8: FINAL CTA & FOOTER
-           ==================================================================== -->
-      <section class="section-wrapper" style="padding-bottom: 0;">
-        <div class="container">
-          <div class="footer-cta-card reveal-on-scroll">
-            <h2 style="font-size: clamp(2rem, 3.8vw, 2.8rem); margin-bottom: 16px;">Сделайте свой Telegram быстрым уже сегодня</h2>
-            <p style="max-width: 580px; margin: 0 auto 30px; font-size: 1.1rem; color: var(--text-secondary);">
-              Скачайте официальный APK файл напрямую с GitHub Releases и наслаждайтесь свободным общением без ограничений.
-            </p>
-
-            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-              <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest" class="btn btn-primary btn-lg light-sweep">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                </svg>
-                <span>Скачать APK (Релиз v1.1.8.3)</span>
-              </a>
-              <a href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>Звезда на GitHub ★</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Footer Bottom -->
-          <footer class="footer-bottom">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <img src="assets/logo.png" alt="Mirrly Logo" style="height: 32px; width: 32px; border-radius: 8px; box-shadow: 0 0 12px var(--color-primary-glow);" />
-              <span>© 2026 <strong>R1Xern</strong> (Mirrly Dev). Лицензия <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPLv3</a>.</span>
-            </div>
+        <aside class="work-detail" aria-live="polite" data-reveal data-delay="80">
+          <div class="work-detail-head">
+            <img id="workDetailLogo" class="work-detail-logo" src="./assets/media/tg-proxy/logo.png" alt="Mirrly TG Proxy" width="56" height="56" />
             <div>
-              <span style="color: var(--text-muted);">Создано для свободного, быстрого и безопасного интернета.</span>
+              <h3 id="workDetailTitle" class="work-detail-title">Mirrly TG Proxy</h3>
+              <p id="workDetailMeta" class="work-detail-meta tabular">Android 8.0+, v2.1.4, GPLv3</p>
             </div>
-          </footer>
+          </div>
+          <img id="workDetailPreview" class="work-detail-preview" src="./assets/media/tg-proxy/home.jpg" alt="Экран Mirrly TG Proxy" width="520" height="260" />
+          <p id="workDetailDesc" class="work-detail-desc">
+            Создаёт локальный прокси (MTProto FakeTLS и SOCKS5) прямо на телефоне, направляет трафик Telegram через Cloudflare и включает режим WARP MASQUE VPN с генератором конфигов AmneziaWG.
+          </p>
+          <div class="work-detail-actions">
+            <a id="workDetailPage" class="btn" href="./projects/mirrly-tg-proxy.html">Страница проекта</a>
+            <a id="workDetailDownload" class="btn btn-light-surface" href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest">Скачать v2.1.4</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="finder" class="band-dark">
+      <div class="wrap showcase-wrap">
+        <h2 class="section-heading" data-reveal>Подбор под задачу</h2>
+        <input
+          id="taskFinderInput"
+          class="finder-input"
+          data-ui
+          type="text"
+          value="Telegram без системного VPN"
+          placeholder="Опишите задачу, например YouTube на ПК"
+          aria-label="Введите задачу для подбора программы"
+        />
+        <div class="finder-answer" data-ui data-reveal data-delay="60">
+          <img id="finderLogo" class="finder-logo" src="./assets/media/tg-proxy/logo.png" alt="Mirrly TG Proxy" width="64" height="64" />
+          <div class="finder-copy">
+            <h3 id="finderName" class="finder-name">Mirrly TG Proxy (Android 8.0+, v2.1.4)</h3>
+            <p id="finderSub" class="finder-sub">Локальный прокси для Telegram без системного VPN</p>
+          </div>
+          <div class="work-detail-actions">
+            <a id="finderPageLink" class="btn" href="./projects/mirrly-tg-proxy.html">Открыть проект</a>
+            <a id="finderDownloadLink" class="btn btn-surface" href="https://github.com/joycecurcirt539-dot/Mirrly-TG-Proxy/releases/latest">Скачать v2.1.4</a>
+          </div>
         </div>
-      </section>
-    </main>
+        <div class="finder-presets" data-reveal data-delay="120">
+          <button type="button" class="finder-preset is-active" data-query="Telegram без системного VPN">Telegram без VPN</button>
+          <button type="button" class="finder-preset" data-query="Клиент Telegram с прокси внутри">Клиент Telegram</button>
+          <button type="button" class="finder-preset" data-query="YouTube и Discord на Windows">YouTube и Discord на ПК</button>
+          <button type="button" class="finder-preset" data-query="Экран Android на компьютере по Wi-Fi">Экран телефона на ПК</button>
+          <button type="button" class="finder-preset" data-query="Прокси-ядро на Rust">Ядро на Rust</button>
+          <button type="button" class="finder-preset" data-query="Бенчмарк скорости и батареи">Бенчмарк движков</button>
+        </div>
+      </div>
+    </section>
 
-  </div>
+    <section id="architecture" class="split-band">
+      <div class="wrap">
+        <h2 class="section-heading" style="margin-bottom: 32px;" data-reveal>Как связана экосистема</h2>
+        <div class="split-grid" data-reveal data-delay="60">
+          <div class="split-left">
+            <div>
+              <h3 id="archStageTitle" class="split-stage-title">Шлюз без VPN</h3>
+              <p id="archStageCopy" class="split-stage-copy" style="margin-top: 16px;">
+                Mirrly TG Proxy запускает компактное ядро прямо на Android, поднимает SOCKS5 или MTProto FakeTLS на localhost и пропускает только трафик Telegram.
+              </p>
+            </div>
+            <ul id="archStageFacts" class="split-stage-facts">
+              <li>Не ломает российские банки и госуслуги при работе</li>
+              <li>Включает отдельный режим WARP MASQUE VPN и генератор AmneziaWG</li>
+              <li>Подходит для работы поверх мобильной сети и Wi-Fi</li>
+            </ul>
+            <div>
+              <a id="archStageLink" class="btn btn-dark" href="./projects/mirrly-tg-proxy.html">Открыть Mirrly TG Proxy</a>
+            </div>
+          </div>
+          <div class="split-right">
+            <div class="split-ui-frame" data-ui>
+              <img id="archStageImg" class="split-ui-img" src="./assets/media/tg-proxy/workers_manager.jpg" alt="Mirrly TG Proxy" width="480" height="300" loading="lazy" />
+              <div class="split-ui-caption">
+                <span id="archCapLeft">Mirrly TG Proxy, Android</span>
+                <span id="archCapRight">SOCKS5 / MTProto / WARP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-slider-wrap" data-reveal data-delay="120">
+          <input id="archRange" class="stage-range" type="range" min="0" max="3" step="1" value="0" aria-label="Выберите уровень архитектуры экосистемы" />
+          <div class="stage-stops">
+            <button type="button" class="stage-stop-btn is-active" data-stage="0">Шлюз без VPN</button>
+            <button type="button" class="stage-stop-btn" data-stage="1">Встроенный клиент</button>
+            <button type="button" class="stage-stop-btn" data-stage="2">Ядро на Rust</button>
+            <button type="button" class="stage-stop-btn" data-stage="3">Замер в изоляции</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- JavaScript Modules -->
-  <script src="js/canvas-engine.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/widgets.js"></script>
-  <script src="js/verifier.js"></script>
-  <script src="js/main.js"></script>
+    <section id="screens" class="band-dark">
+      <div class="wrap">
+        <div class="gallery-head">
+          <h2 class="section-heading" data-reveal>Реальные экраны приложений</h2>
+          <p class="section-lead" data-reveal data-delay="60">
+            Нажмите на карточку, чтобы перейти к подробному описанию, галерее, списку сборок и проверке контрольных сумм.
+          </p>
+        </div>
 
+        <div class="gallery-mosaic">
+          <a class="shot-tile span-7" href="./projects/zapret-mirrly-gui.html" data-reveal>
+            <img class="shot-media" src="./assets/media/zapret/dashboard.png" alt="Главное окно Zapret Mirrly GUI" width="840" height="525" loading="lazy" />
+            <span class="shot-title">Zapret Mirrly GUI</span>
+            <span class="shot-desc">Управление службой Windows, пресеты Flowseal и встроенный TG WS Proxy.</span>
+          </a>
+
+          <a class="shot-tile span-5" href="./projects/mirrly-tg-proxy.html" data-reveal data-delay="60">
+            <img class="shot-media-tall" src="./assets/media/tg-proxy/traffic_analytics.jpg" alt="Аналитика трафика Mirrly TG Proxy" width="600" height="450" loading="lazy" />
+            <span class="shot-title">Mirrly TG Proxy</span>
+            <span class="shot-desc">Аналитика каналов, качество сети, профили AutoPilot и WARP MASQUE.</span>
+          </a>
+
+          <a class="shot-tile span-5" href="./projects/mirrly.html" data-reveal data-delay="80">
+            <img class="shot-media" src="./assets/media/mirrly/hub-live-preview.jpg" alt="Зеркалирование экрана Android в Mirrly" width="640" height="400" loading="lazy" />
+            <span class="shot-title">Mirrly для Windows</span>
+            <span class="shot-desc">Управление смартфоном по USB и Wi-Fi с подключением через QR-код.</span>
+          </a>
+
+          <a class="shot-tile span-7" href="./projects/mirrlygram.html" data-reveal data-delay="120">
+            <img class="shot-media" src="./assets/media/mirrlygram/social.png" alt="Обзор MirrlyGram" width="840" height="420" loading="lazy" />
+            <span class="shot-title">MirrlyGram</span>
+            <span class="shot-desc">Клиент Telegram на базе v13.2.2 со встроенным ядром mirrlyengine и локальным хранилищем правок.</span>
+          </a>
+
+          <a class="shot-tile span-6" href="./projects/mirrlyengine.html" data-reveal data-delay="140">
+            <img class="shot-media" src="./assets/media/engine/social.png" alt="Архитектура mirrlyengine" width="720" height="360" loading="lazy" />
+            <span class="shot-title">mirrlyengine</span>
+            <span class="shot-desc">Кроссплатформенное ядро на Rust для Android, Windows, Linux, macOS и iOS.</span>
+          </a>
+
+          <a class="shot-tile span-6" href="./projects/mirrlybench.html" data-reveal data-delay="180">
+            <img class="shot-media" src="./assets/media/bench/social.png" alt="Метрики MirrlyBench" width="720" height="360" loading="lazy" />
+            <span class="shot-title">MirrlyBench</span>
+            <span class="shot-desc">Изолированный бенчмарк скорости, p50/p99 задержек, CPU и батареи.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="verifier" class="band-light">
+      <div class="wrap" style="display: grid; gap: 28px;">
+        <div>
+          <h2 class="section-heading" data-reveal>Проверка SHA-256</h2>
+          <p class="section-lead" style="margin-top: 14px;" data-reveal data-delay="60">
+            Перетащите скачанный APK, EXE, ZIP или SO файл для проверки подлинности прямо в браузере. Файлы никуда не загружаются.
+          </p>
+        </div>
+
+        <div class="verifier-box" data-ui data-reveal data-delay="100">
+          <label class="dropzone" data-ui id="apkDropZone" for="apkFileInput">
+            <span class="dropzone-title">Выберите файл с диска или перетащите сюда</span>
+            <span class="dropzone-sub">Поддерживаются сборки всех шести репозиториев MirrlyDev (Web Crypto API)</span>
+            <input id="apkFileInput" type="file" class="sr-only" />
+          </label>
+
+          <div class="hash-check-row">
+            <input
+              id="manualHashInput"
+              class="hash-input"
+              type="text"
+              placeholder="Или вставьте 64-символьный SHA-256 хеш вручную"
+              aria-label="Вставить SHA-256 хеш для сверки"
+            />
+            <button id="manualHashBtn" type="button" class="btn">Сверить хеш</button>
+          </div>
+
+          <div id="verifierResult" class="verifier-result" data-ui hidden>
+            <div id="verifierFileMeta" style="font-weight: 600;"></div>
+            <code id="calculatedSha256" class="verifier-hash"></code>
+            <div id="statusVerdict" class="verdict-info"></div>
+          </div>
+
+          <div>
+            <p style="font-size: var(--step-small); color: var(--light-muted); margin-bottom: 8px;">
+              Официальный отпечаток ключа подписи Release APK (Mirrly TG Proxy и MirrlyGram):
+            </p>
+            <code style="display: block; padding: 12px 14px; background-color: var(--light-bg); word-break: break-all;">00:32:69:CB:70:12:DF:37:61:E7:D3:92:79:5C:C3:55:02:43:39:A4:B2:1B:3F:B5:75:A4:C9:2B:CC:DD:25:16</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark">
+      <div class="wrap faq-grid">
+        <div>
+          <h2 class="section-heading" data-reveal>Частые вопросы</h2>
+          <p class="section-lead" style="margin-top: 16px;" data-reveal data-delay="60">
+            Короткие ответы для пользователей и разработчиков о лицензиях, обновлениях и отличиях между программами.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>Что выбрать для Telegram на Android: Mirrly TG Proxy или MirrlyGram?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Если хотите пользоваться официальным клиентом Telegram, ставьте Mirrly TG Proxy: он поднимает локальный прокси и работает в фоне, плюс включает режим WARP MASQUE. Если удобнее одно приложение без переключений, ставьте MirrlyGram: ядро mirrlyengine уже встроено внутрь клиента.
+            </p>
+          </details>
+
+          <details class="faq-item" data-reveal data-delay="40">
+            <summary>
+              <span>Затрагивает ли локальный прокси банковские приложения и другие сайты?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Нет. В стандартном режиме MTProto / SOCKS5 проксируется только трафик Telegram. Системный туннель создаётся только при явном включении режима WARP MASQUE VPN в Mirrly TG Proxy (и там есть разделение по приложениям и локальным подсетям).
+            </p>
+          </details>
+
+          <details class="faq-item" data-reveal data-delay="80">
+            <summary>
+              <span>Какой APK файл скачивать, если их несколько?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Для большинства современных смартфонов подходит сборка arm64-v8a (она меньше по размеру). Если не уверены в архитектуре устройства, скачивайте universal.apk. Сборки x86 и x86_64 предназначены для эмуляторов на ПК.
+            </p>
+          </details>
+
+          <details class="faq-item" data-reveal data-delay="120">
+            <summary>
+              <span>Откуда сайт берёт версии релизов и ссылки на файлы?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Напрямую из открытого GitHub Releases API всех шести репозиториев с кешированием в браузере на 30 минут. Если API временно недоступен, используются встроенные проверенные ссылки и контрольные суммы последних релизов.
+            </p>
+          </details>
+
+          <details class="faq-item" data-reveal data-delay="160">
+            <summary>
+              <span>Можно ли использовать mirrlyengine отдельно в своём проекте?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Да. На странице проекта mirrlyengine доступны предсобранные библиотеки для четырёх Android ABI, заголовочный файл mirrlyengine.h (101 функция C-FFI) и исходный код под лицензией GPLv3.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-notes">
+          <span>MirrlyDev, Открытые сетевые и системные инструменты</span>
+          <span>Вопросы, обсуждение релизов и поддержка пользователей в Telegram</span>
+        </div>
+        <a class="footer-top-link" href="#">Наверх страницы</a>
+      </div>
+
+      <a class="footer-headline" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener" data-reveal>@WhyOKyHb</a>
+
+      <div class="footer-links-grid">
+        <div>
+          <div class="footer-col-title">Android</div>
+          <ul class="footer-link-list">
+            <li><a href="./projects/mirrly-tg-proxy.html">Mirrly TG Proxy</a></li>
+            <li><a href="./projects/mirrlygram.html">MirrlyGram</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Windows</div>
+          <ul class="footer-link-list">
+            <li><a href="./projects/zapret-mirrly-gui.html">Zapret Mirrly GUI</a></li>
+            <li><a href="./projects/mirrly.html">Mirrly</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Разработчикам</div>
+          <ul class="footer-link-list">
+            <li><a href="./projects/mirrlyengine.html">mirrlyengine</a></li>
+            <li><a href="./projects/mirrlybench.html">MirrlyBench</a></li>
+            <li><a href="https://github.com/joycecurcirt539-dot" target="_blank" rel="noopener">Профиль GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Поддержка проекта</div>
+          <ul class="footer-link-list">
+            <li><a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">CloudTips (СБП / Mir Pay)</a></li>
+            <li><a href="https://tips.yandex.ru/guest/payment/3754149" target="_blank" rel="noopener">Yandex Tips</a></li>
+            <li><a href="https://dalink.to/cartneyzix" target="_blank" rel="noopener">DaLink</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>R1Xern, MirrlyDev</span>
+        <span>Исходный код открыт по лицензиям GPLv3 и MIT</span>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/home.js"></script>
 </body>
 </html>

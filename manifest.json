@@ -1,22 +1,19 @@
 {
-  "name": "Mirrly TG Proxy",
-  "short_name": "Mirrly",
-  "description": "Нативный MTProto и SOCKS5 Прокси для Telegram на Rust для Android",
+  "name": "MirrlyDev — Программы для Android и Windows",
+  "short_name": "MirrlyDev",
+  "description": "Единый сайт экосистемы MirrlyDev: Mirrly TG Proxy, MirrlyGram, zapret-mirrly-gui, Mirrly, mirrlyengine и MirrlyBench.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#080B10",
+  "theme_color": "#00AEEF",
   "icons": [
     {
-      "src": "assets/logo.png",
+      "src": "./assets/media/brand/mirrlydev.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg"
     },
     {
-      "src": "assets/favicon.svg",
+      "src": "./assets/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

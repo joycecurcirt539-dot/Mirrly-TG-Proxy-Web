@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zapret Mirrly GUI: обход замедлений YouTube и Discord на Windows</title>
+  <meta name="description" content="Zapret Mirrly GUI на .NET 10 и WinUI 3: графический интерфейс для zapret-discord-youtube (Flowseal), управление службой Windows, пресеты, диагностика и TG WS Proxy." />
+  <meta name="theme-color" content="#080B10" />
+  <link rel="canonical" href="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/projects/zapret-mirrly-gui.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Zapret Mirrly GUI: интерфейс Windows-службы для zapret" />
+  <meta property="og:description" content="Запуск в один клик, база Flowseal v1.10.3+, списки хостов, встроенный модуль TG WS Proxy и диагностика." />
+  <meta property="og:image" content="https://joycecurcirt539-dot.github.io/Mirrly-TG-Proxy-Web/assets/media/zapret/social.png" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+  <style>:focus-visible { outline: 2px solid #00AEEF; outline-offset: 3px; }</style>
+</head>
+<body data-base=".." data-project="zapret-mirrly-gui">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/media/brand/mirrlydev.jpg" alt="MirrlyDev" width="34" height="34" />
+        <span>MirrlyDev</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация проекта">
+        <a class="nav-link" href="../index.html">Все проекты</a>
+        <a class="nav-link" href="#features">Возможности</a>
+        <a class="nav-link" href="#screens">Экраны</a>
+        <a class="nav-link" href="#downloads">Скачать</a>
+        <a class="nav-link" href="#verifier">SHA-256</a>
+      </nav>
+      <a class="btn nav-cta" href="https://github.com/joycecurcirt539-dot/zapret-mirrly-gui" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="proj-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Путь">
+          <a href="../index.html">MirrlyDev</a>
+          <span>/</span>
+          <span>Zapret Mirrly GUI</span>
+        </nav>
+
+        <div class="proj-hero-grid">
+          <div>
+            <div class="proj-id"><img class="proj-logo" src="../assets/media/zapret/logo.png" alt="Zapret Mirrly GUI" width="64" height="64" /><h1 class="proj-title">Zapret Mirrly GUI</h1></div><div class="proj-meta-row" style="margin-top: 12px;"><span>Windows 10 / 11 x64, MIT</span><span>Последний релиз <span data-release-tag class="tabular">v1.2.0</span> от <span data-release-date class="tabular">2026-09-27</span></span></div>
+            <p class="proj-lead">
+              Графическая оболочка для zapret-discord-youtube (Flowseal): запуск обхода блокировок как Windows-службы в один клик, без консольных окон и лишнего редактирования батников.
+            </p>
+            <div class="proj-meta-row">
+              <span>Стек: <strong>.NET 10, WinUI 3</strong></span>
+              <span>Ядро: <strong>winws.exe + WinDivert</strong></span>
+              <span>Лицензия: <strong>MIT</strong></span>
+            </div>
+            <div class="proj-actions">
+              <a class="btn" data-download-primary href="https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/latest">Скачать v1.2.0</a>
+              <a id="releasePageLink" class="btn btn-surface" href="https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases" target="_blank" rel="noopener">Релизы GitHub</a>
+            </div>
+          </div>
+
+          <div class="proj-social-frame" data-shutter>
+            <img src="../assets/media/zapret/social.png" alt="Zapret Mirrly GUI обзор" width="640" height="320" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="band-light">
+      <div class="wrap spec-grid">
+        <div>
+          <h2 class="section-heading" data-reveal>Возможности</h2>
+          <ul class="feature-list">
+            <li class="feature-item" data-reveal data-delay="40">
+              <span class="feature-title">Служба Windows и работа в трее</span>
+              <span class="feature-desc">Устанавливает и перезапускает службу одним нажатием, не держит открытых окон командной строки и управляется из системного трея.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="80">
+              <span class="feature-title">Пресеты Flowseal и редактор списков</span>
+              <span class="feature-desc">Включает готовые стратегии general, ALT и FAKE TLS AUTO, управление ipset, диапазонами GameFilter и очистку hosts от старых записей Discord.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="120">
+              <span class="feature-title">Встроенный TG WS Proxy</span>
+              <span class="feature-desc">Отдельный модуль для стабильной работы Telegram Desktop без системного VPN.</span>
+            </li>
+            <li class="feature-item" data-reveal data-delay="160">
+              <span class="feature-title">Диагностика и живые логи</span>
+              <span class="feature-desc">Проверка конфликтов служб, драйвера WinDivert, состояния доменов и журнал событий прямо в окне программы.</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="spec-panel" data-reveal data-delay="100">
+          <h3 style="font-size: var(--step-lead); font-weight: 700;">Технические характеристики</h3>
+          <div class="table-wrap">
+            <table class="asset-table">
+              <tbody>
+                <tr><th>Платформа</th><td>Windows 10 / 11 x64</td></tr>
+                <tr><th>Интерфейс</th><td>.NET 10, WinUI 3 (Mica / Acrylic, светлая и тёмная темы)</td></tr>
+                <tr><th>База стратегий</th><td>Flowseal zapret-discord-youtube v1.10.3+</td></tr>
+                <tr><th>Дополнительно</th><td>GameFilter порты, исключения RTMP, TG WS Proxy</td></tr>
+                <tr><th>Лицензия</th><td>MIT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screens" class="band-dark">
+      <div class="wrap">
+        <h2 class="section-heading" data-reveal>Интерфейс программы</h2>
+        <div class="screens-grid">
+          <div class="screen-card" data-reveal data-delay="40">
+            <img src="../assets/media/zapret/dashboard.png" alt="Главный экран Zapret Mirrly GUI" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Панель запуска и выбор стратегии обхода</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="80">
+            <img src="../assets/media/zapret/dark_mica.png" alt="Тёмная тема Mica" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Тёмное оформление с поддержкой материалов Windows 11</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="120">
+            <img src="../assets/media/zapret/diagnostics.png" alt="Диагностика служб и хостов" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Встроенная диагностика конфликтов и хостов</span>
+          </div>
+          <div class="screen-card" data-reveal data-delay="160">
+            <img src="../assets/media/zapret/tg_ws_proxy.png" alt="Модуль Telegram WebSocket Proxy" width="640" height="400" loading="lazy" />
+            <span class="screen-caption">Модуль локального прокси для Telegram Desktop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="band-light">
+      <div class="wrap" style="display: grid; gap: 36px;">
+        <div>
+          <h2 class="section-heading" data-reveal>Файлы и контрольные суммы</h2>
+          <p class="section-lead" style="margin-top: 12px;" data-reveal data-delay="40">
+            Актуальная сборка <span data-release-tag class="tabular">v1.2.0</span> и контрольная сумма SHA-256.
+          </p>
+        </div>
+
+        <div class="table-wrap" data-reveal data-delay="80">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Размер</th>
+                <th>SHA-256</th>
+                <th>Загрузка</th>
+              </tr>
+            </thead>
+            <tbody id="releaseAssetsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="verifier" class="verifier-box" data-ui data-reveal data-delay="120">
+          <h3 style="font-size: var(--step-lead); font-weight: 700;">Проверить сборку EXE</h3>
+          <label class="dropzone" data-ui id="apkDropZone" for="apkFileInput">
+            <span class="dropzone-title">Выберите .exe файл или перетащите сюда</span>
+            <span class="dropzone-sub">Проверка SHA-256 в браузере без отправки файла</span>
+            <input id="apkFileInput" type="file" class="sr-only" />
+          </label>
+          <div class="hash-check-row">
+            <input id="manualHashInput" class="hash-input" type="text" placeholder="Или вставьте 64-символьный SHA-256 хеш вручную" aria-label="Вставить SHA-256" />
+            <button id="manualHashBtn" type="button" class="btn">Сверить</button>
+          </div>
+          <div id="verifierResult" class="verifier-result" data-ui hidden>
+            <div id="verifierFileMeta" style="font-weight: 600;"></div>
+            <code id="calculatedSha256" class="verifier-hash"></code>
+            <div id="statusVerdict" class="verdict-info"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="siblings-band">
+      <div class="wrap">
+        <h2 style="font-size: var(--step-lead); font-weight: 700;" data-reveal>Другие проекты MirrlyDev</h2>
+        <div class="siblings-grid" data-reveal data-delay="60">
+          <a class="sibling-link" href="./mirrly-tg-proxy.html"><div class="sibling-name">Mirrly TG Proxy</div><div class="sibling-sub">Шлюз + WARP, Android</div></a>
+          <a class="sibling-link" href="./mirrlygram.html"><div class="sibling-name">MirrlyGram</div><div class="sibling-sub">Telegram-клиент, Android</div></a>
+          <a class="sibling-link" href="./mirrly.html"><div class="sibling-name">Mirrly</div><div class="sibling-sub">Экран Android, Windows</div></a>
+          <a class="sibling-link" href="./mirrlyengine.html"><div class="sibling-name">mirrlyengine</div><div class="sibling-sub">Ядро на Rust</div></a>
+          <a class="sibling-link" href="./mirrlybench.html"><div class="sibling-name">MirrlyBench</div><div class="sibling-sub">Бенчмарк, Android + CLI</div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-notes">
+          <span>MirrlyDev, Zapret Mirrly GUI</span>
+          <span>Вопросы, обсуждение релизов и поддержка пользователей в Telegram</span>
+        </div>
+        <a class="footer-top-link" href="../index.html">На главную MirrlyDev</a>
+      </div>
+      <a class="footer-headline" href="https://t.me/WhyOKyHb" target="_blank" rel="noopener" data-reveal>@WhyOKyHb</a>
+      <div class="footer-meta">
+        <span>R1Xern, MirrlyDev</span>
+        <span><a href="https://pay.cloudtips.ru/p/e8c24aee" target="_blank" rel="noopener">Поддержать проект</a></span>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/project-page.js"></script>
+</body>
+</html>

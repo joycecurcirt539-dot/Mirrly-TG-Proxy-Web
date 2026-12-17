@@ -1,0 +1,559 @@
+/* Home Hub Layout & Direction Sections (sentence-as-layout) */
+
+/* 1. Hero: compact poster sentence with live inline media slot + supporting row */
+.hero-band {
+  background-color: var(--bg);
+  color: var(--ink);
+  padding-block: clamp(44px, 6vw, 88px) clamp(56px, 7vw, 108px);
+}
+
+.hero-inner {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 1.2rem + 4.1vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  max-width: 18ch;
+}
+
+.inline-slot {
+  display: inline-block;
+  vertical-align: -0.14em;
+  width: 1.75em;
+  height: 0.92em;
+  margin-inline: 0.14em;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.inline-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.hero-statement {
+  font-size: var(--step-lead);
+  line-height: 1.42;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* 2. Work Index: all 6 projects as vertical interactive selector list + live detail pane */
+.work-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.work-stream {
+  display: grid;
+  gap: 20px;
+}
+
+.work-names {
+  display: grid;
+  gap: 6px;
+}
+
+.work-name-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  font-size: clamp(1.2rem, 1.02rem + 0.7vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--light-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.work-name-btn:hover,
+.work-name-btn.is-active {
+  color: var(--light-ink);
+  background-color: var(--light-surface);
+}
+
+.work-name-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.work-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-out);
+}
+
+.work-name-btn:hover .work-thumb,
+.work-name-btn.is-active .work-thumb {
+  transform: scale(1.08);
+}
+
+.work-platform-tag {
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--light-muted);
+}
+
+.work-meta-line {
+  font-size: var(--step-small);
+  color: var(--light-muted);
+}
+
+.work-detail {
+  background-color: var(--light-surface);
+  padding: clamp(24px, 3vw, 34px);
+  display: grid;
+  gap: 18px;
+}
+
+.work-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.work-detail-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-app);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.work-detail-title {
+  font-size: var(--step-lead);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--light-ink);
+}
+
+.work-detail-meta {
+  font-size: var(--step-small);
+  color: var(--light-muted);
+}
+
+.work-detail-desc {
+  font-size: var(--step-body);
+  color: var(--light-ink);
+  line-height: 1.5;
+}
+
+.work-detail-preview {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background-color: var(--bg);
+}
+
+.work-detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 3. Showcase: Headline you can type (live task finder) */
+.showcase-wrap {
+  display: grid;
+  gap: 28px;
+}
+
+.finder-input[data-ui] {
+  width: 100%;
+  border: 0;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 1.1rem + 3.4vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  padding-block: 8px;
+  caret-color: var(--accent);
+}
+
+.finder-input[data-ui]::placeholder {
+  color: #49566C;
+}
+
+.finder-input[data-ui]:focus {
+  outline: none;
+}
+
+.finder-presets {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.finder-preset {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.finder-preset:hover,
+.finder-preset.is-active {
+  background-color: var(--accent-btn);
+  color: var(--accent-ink);
+}
+
+.finder-answer[data-ui] {
+  background-color: var(--surface);
+  padding: clamp(22px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.finder-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-app);
+  object-fit: cover;
+}
+
+.finder-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.finder-name {
+  font-size: var(--step-lead);
+  font-weight: 700;
+}
+
+.finder-sub {
+  font-size: var(--step-body);
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+/* 4. How-it-works: 50/50 interactive split with 4-stop range slider */
+.split-band {
+  background-color: var(--light-bg);
+  color: var(--light-ink);
+  padding-block: var(--section-pad);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background-color: var(--light-surface);
+}
+
+.split-left {
+  padding: clamp(28px, 4vw, 52px);
+  display: grid;
+  gap: 20px;
+  align-content: space-between;
+}
+
+.split-stage-title {
+  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+
+.split-stage-copy {
+  font-size: var(--step-body);
+  line-height: 1.55;
+  color: var(--light-ink);
+  max-width: 44ch;
+}
+
+.split-stage-facts {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: var(--step-small);
+  color: var(--light-ink);
+}
+
+.split-right {
+  background-color: var(--bg);
+  color: var(--ink);
+  padding: clamp(24px, 3vw, 40px);
+  display: grid;
+  place-items: center;
+}
+
+.split-ui-frame[data-ui] {
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  gap: 14px;
+}
+
+.split-ui-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--surface);
+}
+
+.split-ui-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.stage-slider-wrap {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.stage-range {
+  width: 100%;
+  appearance: none;
+  height: 10px;
+  background-color: var(--light-surface-2);
+  cursor: pointer;
+}
+
+.stage-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  background-color: var(--accent-btn);
+  border: 0;
+  cursor: pointer;
+}
+
+.stage-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  background-color: var(--accent-btn);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.stage-stops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stage-stop-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  text-align: left;
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--light-muted);
+  cursor: pointer;
+  transition: color 160ms var(--ease-out);
+}
+
+.stage-stop-btn.is-active {
+  color: var(--light-ink);
+  font-weight: 700;
+}
+
+/* 5. Real Screenshots & Product Gallery (editorial staggered showcase) */
+.gallery-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.shot-tile {
+  display: grid;
+  gap: 12px;
+  background-color: var(--surface);
+  padding: 18px;
+  transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.shot-tile:hover {
+  background-color: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.shot-tile.span-7 {
+  grid-column: span 7;
+}
+
+.shot-tile.span-5 {
+  grid-column: span 5;
+}
+
+.shot-tile.span-4 {
+  grid-column: span 4;
+}
+
+.shot-tile.span-6 {
+  grid-column: span 6;
+}
+
+.shot-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--bg);
+}
+
+.shot-media-tall {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+  background-color: var(--bg);
+}
+
+.shot-title {
+  font-size: var(--step-lead);
+  font-weight: 600;
+}
+
+.shot-desc {
+  font-size: var(--step-body);
+  color: var(--ink);
+}
+
+/* 6. FAQ: Wide heading left, indented details rows right without card boxes or icon chips */
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.faq-list {
+  display: grid;
+  gap: 20px;
+}
+
+.faq-item {
+  background-color: transparent;
+  padding: 14px 0;
+  transition: background-color 180ms var(--ease-out), padding 180ms var(--ease-out);
+}
+
+.faq-item[open] {
+  background-color: var(--surface);
+  padding: 20px 24px;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-toggle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq-item[open] .faq-toggle {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: var(--step-body);
+  max-width: 54ch;
+}
+
+@media (max-width: 980px) {
+  .work-layout,
+  .split-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finder-answer[data-ui] {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-tile.span-7,
+  .shot-tile.span-5,
+  .shot-tile.span-6,
+  .shot-tile.span-4 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-stops {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-name-btn,
+  .work-thumb,
+  .shot-tile,
+  .faq-toggle {
+    transition: none;
+  }
+}
