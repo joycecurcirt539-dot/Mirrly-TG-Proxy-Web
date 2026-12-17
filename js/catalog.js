@@ -113,36 +113,37 @@ export const PROJECTS = [
     platform: "Windows 10 / 11",
     category: "Утилита для Windows",
     license: "MIT",
-    tagline: "Удобная оболочка для zapret в один клик",
-    cardDesc: "WinUI 3 интерфейс для zapret-discord-youtube (Flowseal): служба Windows в 1 клик, пресеты, списки хостов и встроенный TG WS Proxy.",
-    summary: "Официальный WinUI 3 интерфейс для стратегий zapret-discord-youtube от Flowseal. Включает управление Windows-службой без чёрных консолей, выбор стратегий, редактор списков доменов, трей и встроенный прокси для Telegram Desktop.",
-    seoDescription: "Zapret Mirrly GUI на .NET 10 и WinUI 3: удобный графический интерфейс для zapret-discord-youtube (Flowseal), управление службой Windows и TG WS Proxy.",
+    tagline: "WinUI 3 оболочка для zapret2 (Flowseal v2.0.0) и Mirrlyengine V6",
+    cardDesc: "WinUI 3 интерфейс для zapret2 (winws2.exe, Flowseal v2.0.0) и прокси-движка Mirrlyengine V6: установщик, горячие клавиши и монохромный трей.",
+    summary: "WinUI 3 интерфейс для локального обхода DPI на базе zapret2 (winws2.exe, стратегии Flowseal v2.0.0) и встроенного Rust-движка Telegram-прокси Mirrlyengine V6. Поставляется в виде установщика и Portable EXE, поддерживает глобальные горячие клавиши, HUD-мониторинг и монохромный трей с автоподстройкой под тему Windows.",
+    seoDescription: "Zapret Mirrly GUI для Windows 10/11 x64: интерфейс для zapret2 (Flowseal v2.0.0) и Mirrlyengine V6, Setup + Portable, горячие клавиши и монохромный трей.",
     pagePath: "projects/zapret-mirrly-gui.html",
     repoUrl: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui",
     releasesUrl: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases",
     logo: "assets/media/zapret/logo.png",
     socialImage: "assets/media/zapret/social.png",
-    previewImage: "assets/media/zapret/dashboard.png",
+    previewImage: "assets/media/zapret/release_v2_collage.png",
     previewKind: "screen",
     keystoreSha256: null,
     features: [
-      { icon: "zap", title: "Запуск в 1 клик без консоли", desc: "Устанавливает и перезапускает службу Windows прямо из окна или системного трея, без открытых cmd-окон." },
-      { icon: "sliders", title: "Готовые пресеты Flowseal", desc: "Стратегии general, ALT и FAKE TLS AUTO, управление ipset, диапазонами GameFilter и очистка старых записей hosts." },
-      { icon: "globe", title: "Встроенный модуль TG WS Proxy", desc: "Помогает Telegram Desktop работать стабильно без системного VPN прямо из той же программы." },
-      { icon: "activity", title: "Диагностика и живой журнал", desc: "Автоматическая проверка конфликтующих служб, состояния WinDivert и понятные логи подключений." }
+      { icon: "zap", title: "Ядро zapret2 и служба в 1 клик", desc: "Управляет winws2.exe, Lua-стратегиями Flowseal v2.0.0 и службой Windows из главного окна или виджета в трее." },
+      { icon: "globe", title: "Прокси-движок Mirrlyengine V6", desc: "Встроенный MTProto FakeTLS и SOCKS5 на Rust с Auto-Pilot, DoH, HUD-оверлеем статуса и раздачей по локальной сети." },
+      { icon: "sliders", title: "Горячие клавиши и темы", desc: "Настраиваемые сочетания клавиш, светлая, тёмная и AMOLED-темы, а также монохромные иконки трея по теме панели задач." },
+      { icon: "activity", title: "16 проверок Flowseal и установщик", desc: "Встроенная диагностика WinDivert, BFE и TCP Timestamps, плюс фирменный установщик Setup EXE и Portable-сборка." }
     ],
     specs: [
-      { k: "Платформа", v: "Windows 10 / 11 x64" },
-      { k: "Интерфейс", v: ".NET 10, WinUI 3 (Mica / Acrylic)" },
-      { k: "База стратегий", v: "Flowseal v1.10.3+" },
-      { k: "Дополнительно", v: "GameFilter, hosts, TG WS Proxy" },
+      { k: "Платформа", v: "Windows 10 (1809+) / 11 x64" },
+      { k: "DPI-движок", v: "zapret2 (winws2.exe, Flowseal v2.0.0)" },
+      { k: "Прокси-ядро", v: "Mirrlyengine V6 (Rust / Tokio)" },
+      { k: "Поставка", v: "Setup EXE + Portable EXE" },
       { k: "Лицензия", v: "MIT" }
     ],
     screenshots: [
-      { src: "assets/media/zapret/dashboard.png", caption: "Главная панель и выбор стратегии", kind: "landscape" },
-      { src: "assets/media/zapret/dark_mica.png", caption: "Тёмная тема Mica для Windows 11", kind: "landscape" },
-      { src: "assets/media/zapret/diagnostics.png", caption: "Диагностика служб и списков", kind: "landscape" },
-      { src: "assets/media/zapret/tg_ws_proxy.png", caption: "Встроенный Telegram WebSocket Proxy", kind: "landscape" }
+      { src: "assets/media/zapret/release_v2_collage.png", caption: "Обзор интерфейса Zapret Mirrly GUI v2", kind: "landscape" },
+      { src: "assets/media/zapret/dashboard.png", caption: "Главная панель управления DPI", kind: "landscape" },
+      { src: "assets/media/zapret/tg_ws_proxy.png", caption: "Встроенный прокси Mirrlyengine V6", kind: "landscape" },
+      { src: "assets/media/zapret/diagnostics.png", caption: "Модуль диагностики служб и списков", kind: "landscape" },
+      { src: "assets/media/zapret/settings.png", caption: "Настройки тем, горячих клавиш и трея", kind: "landscape" }
     ]
   },
   {
@@ -156,36 +157,38 @@ export const PROJECTS = [
     category: "Управление телефоном",
     license: "GPLv3",
     tagline: "Экран Android на компьютере по USB и Wi-Fi",
-    cardDesc: "Портативное WinUI 3 приложение поверх scrcpy для вывода экрана Android на ПК по кабелю или Wi-Fi через QR-код.",
-    summary: "Портативное WinUI 3 приложение поверх scrcpy для быстрого вывода экрана смартфона на Windows. Подключает телефон по кабелю или по Wi-Fi (через сканирование QR-кода) и не требует установки в систему.",
-    seoDescription: "Mirrly для Windows: портативное приложение для зеркалирования и управления Android-смартфоном по USB и Wi-Fi ADB с QR-сопряжением.",
+    cardDesc: "WinUI 3 клиент поверх Mirrly.Native (scrcpy 5.1 + SDL3 + D3D11/WASAPI): QR Wi-Fi, горячие клавиши, монохромный трей, Setup и Portable.",
+    summary: "Приложение на базе WinUI 3 и нативного C-движка Mirrly.Native.dll (scrcpy 5.1 + SDL3 + D3D11 + WASAPI) для вывода экрана и звука Android на ПК. Включает новый маскот в интерфейсе и QR-кодах, глобальные горячие клавиши, акриловый трей без полосы с монохромными иконками под тему Windows и графический установщик.",
+    seoDescription: "Mirrly v5.1.0 для Windows: экран Android по USB и Wi-Fi QR поверх scrcpy 5.1 и Mirrly.Native, горячие клавиши, монохромный трей, Setup EXE и Portable ZIP.",
     pagePath: "projects/mirrly.html",
     repoUrl: "https://github.com/joycecurcirt539-dot/Mirrly",
     releasesUrl: "https://github.com/joycecurcirt539-dot/Mirrly/releases",
     logo: "assets/media/mirrly/logo.png",
     socialImage: "assets/media/mirrly/social.png",
-    previewImage: "assets/media/mirrly/hub-live-preview.jpg",
+    previewImage: "assets/media/mirrly/release_v5_1_collage.png",
     previewKind: "screen",
-    logoDarkBg: true,
+    logoDarkBg: false,
     keystoreSha256: null,
     features: [
-      { icon: "smartphone", title: "Подключение по QR-коду без кабеля", desc: "Сопряжение с Android 11+ через беспроводную отладку и автоматический поиск устройства в сети mDNS." },
-      { icon: "sliders", title: "Готовые профили качества", desc: "Пресеты для плавных 60-120 FPS, высокого битрейта или слабого Wi-Fi без ввода консольных флагов." },
-      { icon: "layers", title: "Портативный ZIP без установки", desc: "Внутри архива уже лежат adb, scrcpy runtime и Mirrly.Native.dll. Скачал, распаковал и можно пользоваться." },
-      { icon: "activity", title: "Проверка кабеля и портов", desc: "Диагностический экран показывает состояние ADB-соединения, кодеков и доступность устройства." }
+      { icon: "smartphone", title: "Подключение по QR-коду и USB", desc: "Стилизованный QR-код с новым маскотом для Android 11+, поиск по mDNS и быстрые профили до 120 FPS." },
+      { icon: "sliders", title: "Горячие клавиши и предпросмотр", desc: "Переопределяемые глобальные хоткеи для окна, трансляции, снимка и гашения экрана телефона без всплывающих тостов." },
+      { icon: "layers", title: "Установщик Windows и Portable", desc: "Графический установщик Mirrly-Setup с проверкой VC++ x64 и портативный ZIP со встроенными ADB и scrcpy 5.1." },
+      { icon: "activity", title: "Акриловый и монохромный трей", desc: "Компактный виджет по ЛКМ/ПКМ и четыре стиля иконки трея с автоподстройкой под светлую и тёмную панель задач." }
     ],
     specs: [
-      { k: "Платформа ПК", v: "Windows 10 / 11 x64" },
+      { k: "Платформа ПК", v: "Windows 10 (1809+) / 11 x64" },
       { k: "Смартфон", v: "Android 11+ (QR Wi-Fi), от 5.0 (USB)" },
-      { k: "Ядро потока", v: "Mirrly.Native.dll + scrcpy + adb" },
-      { k: "Поставка", v: "Mirrly-Portable-win-x64.zip" },
+      { k: "Ядро потока", v: "Mirrly.Native.dll (scrcpy 5.1 + SDL3 + D3D11)" },
+      { k: "Поставка", v: "Setup EXE + Portable ZIP" },
       { k: "Лицензия", v: "GPLv3" }
     ],
     screenshots: [
-      { src: "assets/media/mirrly/hub-live-preview.jpg", caption: "Центр устройств с живым окном", kind: "landscape" },
-      { src: "assets/media/mirrly/wifi-hub.jpg", caption: "Беспроводное подключение по Wi-Fi и QR", kind: "landscape" },
-      { src: "assets/media/mirrly/hub-overview.jpg", caption: "Настройка профилей трансляции", kind: "landscape" },
-      { src: "assets/media/mirrly/diagnostics.jpg", caption: "Диагностика ADB и портов", kind: "landscape" }
+      { src: "assets/media/mirrly/release_v5_1_collage.png", caption: "Обзор обновления Mirrly v5.1.0", kind: "landscape" },
+      { src: "assets/media/mirrly/hub-overview.jpg", caption: "Рабочий хаб и профили запуска", kind: "landscape" },
+      { src: "assets/media/mirrly/wifi-hub.jpg", caption: "Wi-Fi Хаб и QR-сопряжение", kind: "landscape" },
+      { src: "assets/media/mirrly/settings.jpg", caption: "Настройки окна, горячих клавиш и трея", kind: "landscape" },
+      { src: "assets/media/mirrly/setup.jpg", caption: "Фирменный установщик Mirrly.Setup", kind: "landscape" },
+      { src: "assets/media/mirrly/diagnostics.jpg", caption: "Диагностика видео и звука", kind: "landscape" }
     ]
   },
   {
@@ -346,32 +349,46 @@ export const STATIC_RELEASES = {
     ]
   },
   "zapret-mirrly-gui": {
-    tag: "v1.2.0",
-    publishedAt: "2026-09-27",
-    htmlUrl: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/tag/v1.2.0",
-    primaryAsset: "ZapretMirrlyGUI.exe",
+    tag: "v2.1.1",
+    publishedAt: "2026-12-17",
+    htmlUrl: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/tag/v2.1.1",
+    primaryAsset: "ZapretMirrlyGUI-Setup.exe",
     assets: [
       {
-        name: "ZapretMirrlyGUI.exe",
-        note: "Единый файл запуска и установки для Windows 10/11 x64",
-        size: 269482917,
-        url: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/download/v1.2.0/ZapretMirrlyGUI.exe",
-        sha256: "14893B3DD4ED25051C4031368044A4097225A44A5807EEBA6BBEEF33DBE8BBCE"
+        name: "ZapretMirrlyGUI-Setup.exe",
+        note: "Установщик для Windows 10 (1809+) / 11 x64 (рекомендуется)",
+        size: 108570624,
+        url: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/download/v2.1.1/ZapretMirrlyGUI-Setup.exe",
+        sha256: "DDC930CDEB9B893A10228015994195AA1F7D4988708012C26595DFDE8E978639"
+      },
+      {
+        name: "ZapretMirrlyGUI-Portable.exe",
+        note: "Автономный Single-File EXE без установки",
+        size: 271266666,
+        url: "https://github.com/joycecurcirt539-dot/zapret-mirrly-gui/releases/download/v2.1.1/ZapretMirrlyGUI-Portable.exe",
+        sha256: "F82A4D288E48F7737041B5BC0E6C075A518B4A78C30740F4339BFB9FA8828399"
       }
     ]
   },
   "mirrly": {
-    tag: "v2.1",
-    publishedAt: "2026-04-22",
-    htmlUrl: "https://github.com/joycecurcirt539-dot/Mirrly/releases/tag/v2.1",
-    primaryAsset: "Mirrly-Portable-win-x64.zip",
+    tag: "v5.1.0",
+    publishedAt: "2026-12-17",
+    htmlUrl: "https://github.com/joycecurcirt539-dot/Mirrly/releases/tag/v5.1.0",
+    primaryAsset: "Mirrly-Setup-win-x64.exe",
     assets: [
       {
+        name: "Mirrly-Setup-win-x64.exe",
+        note: "Установщик Windows 10/11 x64 с проверкой VC++ x64",
+        size: 163424768,
+        url: "https://github.com/joycecurcirt539-dot/Mirrly/releases/download/v5.1.0/Mirrly-Setup-win-x64.exe",
+        sha256: "273BAD249885783C1414B8C3E096DBE6BB9D2EBA269CF1B40FA28856CBADA1AF"
+      },
+      {
         name: "Mirrly-Portable-win-x64.zip",
-        note: "Портативная сборка (WinUI 3 + adb + scrcpy внутри архива)",
-        size: 300382770,
-        url: "https://github.com/joycecurcirt539-dot/Mirrly/releases/download/v2.1/Mirrly-Portable-win-x64.zip",
-        sha256: "CF1BDA48EB9236F839A3B1A3C5409CC037DE7652CC2B767835B230A97BE6F1EA"
+        note: "Портативная сборка (WinUI 3 + Mirrly.Native + adb + scrcpy 5.1)",
+        size: 229536597,
+        url: "https://github.com/joycecurcirt539-dot/Mirrly/releases/download/v5.1.0/Mirrly-Portable-win-x64.zip",
+        sha256: "15AD7F16A1E002DB3AB20C362794A74FCB6D9996DB22745F7E8150A634DFFE7D"
       }
     ]
   },
